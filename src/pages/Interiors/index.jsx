@@ -516,7 +516,7 @@ const Interiors = () => {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     onError={(e) => {
                       console.error(`Failed to load image for ${category.title}:`, category.image);
-                      e.target.style.backgroundColor = '#f3f4f6';
+                      e.target.style.backgroundColor = 'hsl(var(--light-cream))';
                     }}
                     onLoad={() => console.log(`Successfully loaded image for ${category.title}`)}
                   />
@@ -694,25 +694,25 @@ const Interiors = () => {
             </p>
             <div className="grid sm:grid-cols-3 gap-6 mb-8">
               <div className="text-center">
-                <div className="bg-cream bg-opacity-20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
                   <span className="text-2xl">📞</span>
                 </div>
-                <h3 className="text-lg font-semibold text-cream mb-2">Free Site Visit</h3>
-                <p className="text-cream/80 text-base">Complimentary consultation and assessment</p>
+                <h3 className="text-lg font-semibold mb-2">Free Site Visit</h3>
+                <p className="text-light-cream/80 text-base">Complimentary consultation and assessment</p>
               </div>
               <div className="text-center">
-                <div className="bg-cream bg-opacity-20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
                   <span className="text-2xl">📊</span>
                 </div>
-                <h3 className="text-lg font-semibold text-cream mb-2">Detailed Quote</h3>
-                <p className="text-cream/80 text-base">Transparent pricing with no hidden costs</p>
+                <h3 className="text-lg font-semibold mb-2">Detailed Quote</h3>
+                <p className="text-light-cream/80 text-base">Transparent pricing with no hidden costs</p>
               </div>
               <div className="text-center">
-                <div className="bg-cream bg-opacity-20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
                   <span className="text-2xl">🎯</span>
                 </div>
-                <h3 className="text-lg font-semibold text-cream mb-2">Quality Guarantee</h3>
-                <p className="text-cream/80 text-base">Premium materials with warranty coverage</p>
+                <h3 className="text-lg font-semibold mb-2">Quality Guarantee</h3>
+                <p className="text-light-cream/80 text-base">Premium materials with warranty coverage</p>
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

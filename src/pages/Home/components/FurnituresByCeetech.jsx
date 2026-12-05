@@ -158,7 +158,7 @@ const FurnituresByCeetech = () => {
               alt="Ceetech Logo" 
               className="h-8 w-auto mr-3"
             />
-            <h2 className="text-4xl md:text-5xl font-playfair text-dark-brown">
+            <h2 className="text-4xl md:text-5xl font-playfair">
               Ceetech Crafts Furnitures
             </h2>
           </div>
@@ -216,14 +216,14 @@ const FurnituresByCeetech = () => {
                   
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs text-warm-brown font-semibold tracking-wide uppercase">
+                      <span className="text-xs font-semibold tracking-wide uppercase">
                         Furniture
                       </span>
                       {hoveredProduct === product.id && (
                         <div className="w-2 h-2 bg-ivory-gold rounded-full animate-pulse"></div>
                       )}
                     </div>
-                    <h3 className="text-base font-semibold text-dark-brown group-hover:text-warm-brown transition-colors duration-300 line-clamp-2">
+                    <h3 className="text-base font-semibold transition-colors duration-300 line-clamp-2">
                       {product.name}
                     </h3>
                   </div>

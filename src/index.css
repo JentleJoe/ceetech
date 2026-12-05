@@ -80,32 +80,32 @@ div[role="region"][aria-label*="Notifications"] ol {
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 25 15% 15%;
+    --foreground: 0 0% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 25 15% 15%;
+    --card-foreground: 0 0% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 25 15% 15%;
+    --popover-foreground: 0 0% 15%;
 
-    --primary: 25 45% 35%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 0 0% 3%;
+    --primary-foreground: 54 100% 80%;
 
-    --secondary: 28 25% 85%;
-    --secondary-foreground: 25 15% 25%;
+    --secondary: 52 40% 92%;
+    --secondary-foreground: 0 0% 15%;
 
-    --muted: 28 20% 95%;
-    --muted-foreground: 25 10% 45%;
+    --muted: 48 30% 96%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 32 35% 75%;
-    --accent-foreground: 25 15% 25%;
+    --accent: 50 85% 85%;
+    --accent-foreground: 0 0% 15%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 28 15% 90%;
-    --input: 28 15% 90%;
-    --ring: 25 45% 35%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 42 85% 45%;
 
     --radius: 0.75rem;
 
@@ -143,25 +143,6 @@ div[role="region"][aria-label*="Notifications"] ol {
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
-  .dark {
-    --background: 25 15% 8%;
-    --foreground: 28 25% 92%;
-    --card: 25 15% 10%;
-    --card-foreground: 28 25% 92%;
-    --popover: 25 15% 10%;
-    --popover-foreground: 28 25% 92%;
-    --primary: 32 35% 75%;
-    --primary-foreground: 25 15% 15%;
-    --secondary: 25 25% 15%;
-    --secondary-foreground: 28 25% 85%;
-    --muted: 25 20% 12%;
-    --muted-foreground: 28 15% 60%;
-    --accent: 25 25% 18%;
-    --accent-foreground: 28 25% 85%;
-    --border: 25 20% 18%;
-    --input: 25 20% 18%;
-    --ring: 32 35% 75%;
-  }
 }
 
 @layer base {
@@ -183,44 +164,6 @@ div[role="region"][aria-label*="Notifications"] ol {
 }
 
 @layer utilities {
-  .bg-warm-brown {
-    background-color: hsl(var(--warm-brown));
-  }
-  .bg-light-tan {
-    background-color: hsl(var(--light-tan));
-  }
-  .bg-cream {
-    background-color: hsl(var(--cream));
-  }
-  .bg-sage {
-    background-color: hsl(var(--sage));
-  }
-  .bg-dark-brown {
-    background-color: hsl(var(--dark-brown));
-  }
-  .bg-soft-beige {
-    background-color: hsl(var(--soft-beige));
-  }
-  
-  .text-warm-brown {
-    color: hsl(var(--warm-brown));
-  }
-  .text-light-tan {
-    color: hsl(var(--light-tan));
-  }
-  .text-cream {
-    color: hsl(var(--cream));
-  }
-  .text-sage {
-    color: hsl(var(--sage));
-  }
-  .text-dark-brown {
-    color: hsl(var(--dark-brown));
-  }
-  .text-soft-beige {
-    color: hsl(var(--soft-beige));
-  }
-
   /* Animations */
   @keyframes fade-in-up {
     from {
@@ -339,8 +282,8 @@ div[role="region"][aria-label*="Notifications"] ol {
 }
 
 .react-multiple-carousel__arrow:hover {
-  background: #8B4513;
-  color: white;
+  background: hsl(var(--jet-black));
+  color: hsl(var(--ivory-gold));
   transform: scale(1.1);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
@@ -354,13 +297,13 @@ div[role="region"][aria-label*="Notifications"] ol {
 }
 
 .react-multiple-carousel__arrow::before {
-  color: #4A4A4A;
+  color: hsl(var(--charcoal));
   font-size: 20px;
   font-weight: bold;
 }
 
 .react-multiple-carousel__arrow:hover::before {
-  color: white;
+  color: hsl(var(--ivory-gold));
 }
 
 /* Custom Dot Styles */
@@ -503,7 +446,7 @@ div[role="region"][aria-label*="Notifications"] ol {
 .elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551 [class*="ButtonBase__Ellipsis"],
 .elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551 [class*="AiSummaryAuthorBlock__Caption"],
 .elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551 [class*="AiSummary__Container"] {
-  color: #1f2937 !important;
+  color: hsl(var(--charcoal)) !important;
 }
 
 .elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551 [class*="ButtonBase__ButtonContainer"],
@@ -512,12 +455,12 @@ div[role="region"][aria-label*="Notifications"] ol {
 }
 
 .elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551 [class*="ButtonBase__ButtonContainer"] {
-  background-color: #1d4ed8 !important; /* Dark blue for reliable contrast */
+  background-color: hsl(var(--jet-black)) !important;
   border: none !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
 
 .elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551 [class*="ButtonBase__ButtonContainer"]:hover {
-  background-color: #1e40af !important; /* Even darker blue on hover */
+  background-color: hsl(var(--charcoal)) !important;
 }

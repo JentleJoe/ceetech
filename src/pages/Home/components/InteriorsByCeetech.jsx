@@ -154,7 +154,7 @@ const InteriorsByCeetech = () => {
   }
 
   return (
-    <section ref={sectionRef} className="py-20 bg-soft-beige">
+    <section ref={sectionRef} className="py-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <div className="flex items-center justify-center mb-4">
@@ -163,7 +163,7 @@ const InteriorsByCeetech = () => {
               alt="Ceetech Logo" 
               className="h-8 w-auto mr-3"
             />
-            <h2 className="text-4xl md:text-5xl font-playfair text-dark-brown">
+            <h2 className="text-4xl md:text-5xl font-playfair">
               Ceetech Crafts Interiors
             </h2>
           </div>
@@ -215,7 +215,7 @@ const InteriorsByCeetech = () => {
                     
                     {/* Service Icon Overlay */}
                     <div className="absolute top-4 left-4 w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <service.icon className="w-6 h-6 text-warm-brown" />
+                      <service.icon className="w-6 h-6" />
                     </div>
                     
                     {/* Overlay Content */}
@@ -226,14 +226,14 @@ const InteriorsByCeetech = () => {
                   
                   <div className="p-6">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs text-warm-brown font-semibold tracking-wide uppercase">
+                      <span className="text-xs font-semibold tracking-wide uppercase">
                         Interior Service
                       </span>
                       {hoveredService === service.id && (
                         <div className="w-2 h-2 bg-ivory-gold rounded-full animate-pulse"></div>
                       )}
                     </div>
-                    <h3 className="text-base font-semibold text-dark-brown group-hover:text-warm-brown transition-colors duration-300 line-clamp-2">
+                    <h3 className="text-base font-semibold transition-colors duration-300 line-clamp-2">
                       {service.name}
                     </h3>
                   </div>

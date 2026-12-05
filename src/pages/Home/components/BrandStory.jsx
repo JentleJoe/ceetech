@@ -12,20 +12,20 @@ const BrandStory = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Text Content */}
           <div className="animate-slide-in-left">
-            <h2 className="text-4xl md:text-5xl font-playfair text-dark-brown mb-8 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-playfair mb-8 leading-tight">
               At Ceetech Crafts, <span className="italic">we believe</span> furniture after all, do more than just <span className="italic">fill a space</span>. It could tell a story.
             </h2>
             
             <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
               <p>
-                From <span className="text-warm-brown font-medium">custom furniture solutions</span> to <span className="text-warm-brown font-medium">complete interior transformations</span>, we craft spaces that reflect your unique style and needs.
+                From <span className="font-medium">custom furniture solutions</span> to <span className="font-medium">complete interior transformations</span>, we craft spaces that reflect your unique style and needs.
               </p>
               <p>
-                Our comprehensive services include residential and commercial furniture, interior design, POP ceilings, tiling, and professional training through <span className="text-warm-brown font-medium">Ceetech Academy</span>.
+                Our comprehensive services include residential and commercial furniture, interior design, POP ceilings, tiling, and professional training through <span className="font-medium">Ceetech Academy</span>.
               </p>
             </div>
 
-            <a href="/about" className="mt-8 inline-block text-dark-brown hover:text-warm-brown font-medium tracking-wide transition-colors duration-300 border-b border-dark-brown hover:border-warm-brown pb-1">
+            <a href="/about" className="mt-8 inline-block font-medium tracking-wide transition-colors duration-300 border-b border-charcoal hover:border-rich-gold pb-1">
               Learn About Ceetech Crafts
             </a>
           </div>

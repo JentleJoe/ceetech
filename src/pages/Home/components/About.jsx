@@ -36,21 +36,21 @@ const About = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
           {/* Content */}
           <div className="animate-slide-in-left">
-            <h2 className="text-4xl md:text-5xl font-playfair text-dark-brown mb-8 leading-tight">
-              Leading <span className="italic text-warm-brown">Furniture & Interior</span> Experts
+            <h2 className="text-4xl md:text-5xl font-playfair mb-8 leading-tight">
+              Leading <span className="italic">Furniture & Interior</span> Experts
             </h2>
             
             <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
               <p>
-                Ceetech Crafts is <span className="text-warm-brown font-medium">A premier furniture maker</span> and interior design specialist. From our modern factory in the heart of Benin City, we serve customers across Edo State with <span className="text-warm-brown font-medium">exceptional furniture craftsmanship</span> and complete interior solutions.
+                Ceetech Crafts is <span className="font-medium">A premier furniture maker</span> and interior design specialist. From our modern factory in the heart of Benin City, we serve customers across Edo State with <span className="font-medium">exceptional furniture craftsmanship</span> and complete interior solutions.
               </p>
               
               <p>
-                We believe that furniture should do more than fill a space—it should tell your story, reflect your values, and create lasting memories. Every piece we create combines <span className="text-warm-brown font-medium">innovative techniques</span> with <span className="text-warm-brown font-medium">contemporary design</span>, resulting in furniture that's both functional and beautifully crafted.
+                We believe that furniture should do more than fill a space—it should tell your story, reflect your values, and create lasting memories. Every piece we create combines <span className="font-medium">innovative techniques</span> with <span className="font-medium">contemporary design</span>, resulting in furniture that's both functional and beautifully crafted.
               </p>
               
               <p>
-                Our commitment extends beyond beautiful furniture. We're dedicated to <span className="text-warm-brown font-medium">quality materials</span>, skilled craftsmanship, and creating custom solutions that transform spaces and enhance lives for years to come.
+                Our commitment extends beyond beautiful furniture. We're dedicated to <span className="font-medium">quality materials</span>, skilled craftsmanship, and creating custom solutions that transform spaces and enhance lives for years to come.
               </p>
             </div>
 
@@ -77,7 +77,7 @@ const About = () => {
               
               {/* Floating stat card */}
               <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg">
-                <div className="text-2xl font-playfair text-warm-brown font-semibold">5+</div>
+                <div className="text-2xl font-playfair font-semibold">5+</div>
                 <div className="text-sm text-muted-foreground">Years of Excellence</div>
               </div>
             </div>

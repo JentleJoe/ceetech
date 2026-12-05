@@ -3,7 +3,7 @@ import { Facebook, Instagram, MessageCircle } from 'lucide-react'
 
 const Footer = () => {
   return (
-    <footer className="bg-dark-brown text-white">
+    <footer className="text-white">
       <div className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Newsletter Section */}
@@ -17,9 +17,9 @@ const Footer = () => {
               <input
                 type="email"
                 placeholder="Enter your email address"
-                className="flex-1 px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-light-tan transition-colors duration-300 placeholder:text-gray-400"
+                className="flex-1 px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-ivory-gold transition-colors duration-300 placeholder:text-gray-400"
               />
-              <button className="px-6 py-3 bg-light-tan text-dark-brown rounded-lg font-medium hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105">
+              <button className="px-6 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105">
                 Subscribe
               </button>
             </div>
@@ -31,7 +31,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {['About Us', 'Collections', 'Showroom', 'Contact', 'Careers'].map((link) => (
                 <li key={link}>
-                  <a href="#" className="text-gray-300 hover:text-light-tan transition-colors duration-300">
+                  <a href="#" className="text-gray-300 transition-colors duration-300">
                     {link}
                   </a>
                 </li>
@@ -45,7 +45,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {['Shipping & Returns', 'Size Guides', 'Care Instructions', 'Warranty', 'FAQ'].map((link) => (
                 <li key={link}>
-                  <a href="#" className="text-gray-300 hover:text-light-tan transition-colors duration-300">
+                  <a href="#" className="text-gray-300 transition-colors duration-300">
                     {link}
                   </a>
                 </li>
@@ -60,18 +60,18 @@ const Footer = () => {
             <div className="text-2xl font-playfair font-semibold">Ceetech Crafts</div>
             <div className="flex space-x-4">
               <a href="https://www.facebook.com/share/15y5a4wA4b/" target="_blank" rel="noopener noreferrer" aria-label="Visit Ceetech Crafts on Facebook" title="Visit Ceetech Crafts on Facebook">
-                <Facebook className="w-5 h-5 text-gray-300 hover:text-light-tan cursor-pointer transition-colors duration-300" />
+                <Facebook className="w-5 h-5 text-gray-300 cursor-pointer transition-colors duration-300" />
               </a>
               <a href="https://www.instagram.com/ceetech_official?igsh=d3pkdHdxbHNma3pu" target="_blank" rel="noopener noreferrer" aria-label="Visit Ceetech Crafts on Instagram" title="Visit Ceetech Crafts on Instagram">
-                <Instagram className="w-5 h-5 text-gray-300 hover:text-light-tan cursor-pointer transition-colors duration-300" />
+                <Instagram className="w-5 h-5 text-gray-300 cursor-pointer transition-colors duration-300" />
               </a>
               <a href="https://tiktok.com/@ctechfurniture.interior" target="_blank" rel="noopener noreferrer" aria-label="Visit Ceetech Crafts on TikTok" title="Visit Ceetech Crafts on TikTok">
-                <svg className="w-5 h-5 text-gray-300 hover:text-light-tan cursor-pointer transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-gray-300 cursor-pointer transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M19.321 5.562a5.124 5.124 0 0 1-.443-.258 6.228 6.228 0 0 1-1.137-.966c-.849-.849-1.144-1.666-1.144-2.338C16.597 1.432 16.597.615 16.597 0h-3.278c0 .615 0 1.432 0 2c0 .672-.295 1.489-1.144 2.338a6.228 6.228 0 0 1-1.137.966c-.146.086-.295.172-.443.258-.738.43-1.48.86-1.48 1.635v1.29c.774 0 1.48-.258 2.095-.688.369-.258.664-.574.885-.966.148-.258.221-.516.221-.774h3.278c0 .258.073.516.221.774.221.392.516.708.885.966.615.43 1.321.688 2.095.688v-1.29c0-.775-.742-1.205-1.48-1.635z"/>
                 </svg>
               </a>
               <a href="https://wa.me/2348138461999" target="_blank" rel="noopener noreferrer" aria-label="Chat with Ceetech Crafts on WhatsApp" title="Chat with Ceetech Crafts on WhatsApp">
-                <MessageCircle className="w-5 h-5 text-gray-300 hover:text-light-tan cursor-pointer transition-colors duration-300" />
+                <MessageCircle className="w-5 h-5 text-gray-300 cursor-pointer transition-colors duration-300" />
               </a>
             </div>
           </div>
@@ -80,7 +80,7 @@ const Footer = () => {
             <p>&copy; 2024 Ceetech Crafts. All rights reserved.</p>
             <div className="flex space-x-6">
               {['Privacy Policy', 'Terms of Service'].map((link) => (
-                <a key={link} href="#" className="hover:text-light-tan transition-colors duration-300">
+                <a key={link} href="#" className="transition-colors duration-300">
                   {link}
                 </a>
               ))}

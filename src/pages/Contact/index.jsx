@@ -238,7 +238,7 @@ const Contact = () => {
             />
           </div>
           <h1 className="text-4xl md:text-6xl font-playfair mb-6 leading-tight text-white drop-shadow-lg">
-            Get in <span className="italic text-light-tan">Touch</span>
+            Get in <span className="italic">Touch</span>
           </h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
             Ready to transform your space? We'd love to hear from you. Reach out and let's create something beautiful together.

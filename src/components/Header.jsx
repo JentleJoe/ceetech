@@ -63,7 +63,7 @@ const Header = () => {
               <button
                 key={item.name}
                 onClick={() => handleNavigation(item)}
-                className={`transition-colors duration-300 text-sm font-medium tracking-wide cursor-pointer ${needsSolidBackground ? 'text-dark-brown hover:text-warm-brown' : 'text-white hover:text-light-tan'}`}
+                className={`transition-colors duration-300 text-sm font-medium tracking-wide cursor-pointer ${needsSolidBackground ? '' : 'text-white'}`}
               >
                 {item.name}
               </button>
@@ -72,13 +72,13 @@ const Header = () => {
 
           {/* Right side icons */}
           <div className="flex items-center space-x-4">
-            <Search className={`w-5 h-5 cursor-pointer transition-colors duration-300 ${needsSolidBackground ? 'text-dark-brown hover:text-warm-brown' : 'text-white hover:text-light-tan'}`} />
-            <User className={`w-5 h-5 cursor-pointer transition-colors duration-300 ${needsSolidBackground ? 'text-dark-brown hover:text-warm-brown' : 'text-white hover:text-light-tan'}`} />
-            <ShoppingBag className={`w-5 h-5 cursor-pointer transition-colors duration-300 ${needsSolidBackground ? 'text-dark-brown hover:text-warm-brown' : 'text-white hover:text-light-tan'}`} />
+            <Search className={`w-5 h-5 cursor-pointer transition-colors duration-300 ${needsSolidBackground ? '' : 'text-white'}`} />
+            <User className={`w-5 h-5 cursor-pointer transition-colors duration-300 ${needsSolidBackground ? '' : 'text-white'}`} />
+            <ShoppingBag className={`w-5 h-5 cursor-pointer transition-colors duration-300 ${needsSolidBackground ? '' : 'text-white'}`} />
             
             {/* Mobile menu button */}
             <button
-              className={`lg:hidden ${needsSolidBackground ? 'text-dark-brown' : 'text-white'}`}
+              className={`lg:hidden ${needsSolidBackground ? '' : 'text-white'}`}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -94,7 +94,7 @@ const Header = () => {
                 <button
                   key={item.name}
                   onClick={() => handleNavigation(item)}
-                  className={`transition-colors duration-300 text-sm font-medium tracking-wide text-left ${needsSolidBackground ? 'text-dark-brown hover:text-warm-brown' : 'text-white hover:text-light-tan'}`}
+                  className={`transition-colors duration-300 text-sm font-medium tracking-wide text-left ${needsSolidBackground ? '' : 'text-white'}`}
                 >
                   {item.name}
                 </button>
