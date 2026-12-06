@@ -181,8 +181,8 @@ const Collection = () => {
     <section ref={sectionRef} id="collection" className="py-20 bg-charcoal">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-6xl font-playfair text-white mb-4">Our</h2>
-          <h3 className="text-2xl md:text-4xl font-playfair text-ivory-gold mb-6">Services</h3>
+          <h2 className="text-4xl md:text-6xl font-display text-white mb-4">Our</h2>
+          <h3 className="text-2xl md:text-4xl font-display text-ivory-gold mb-6">Services</h3>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
             Discover our comprehensive range of furniture and interior services designed to transform your spaces
           </p>
@@ -257,7 +257,7 @@ const Collection = () => {
         {/* Enhanced CTA Section */}
         <div className="text-center mt-16">
           <div className="bg-charcoal/95 backdrop-blur-sm rounded-2xl p-8 shadow-xl max-w-md mx-auto border border-ivory-gold/20">
-            <h3 className="text-xl font-playfair text-ivory-gold mb-3">Ready to Get Started?</h3>
+            <h3 className="text-xl font-display text-ivory-gold mb-3">Ready to Get Started?</h3>
             <p className="text-white/80 mb-6 text-sm">Explore our complete service portfolio</p>
             <a
               href="/about"

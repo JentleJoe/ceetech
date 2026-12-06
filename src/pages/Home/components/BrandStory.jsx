@@ -12,7 +12,7 @@ const BrandStory = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Text Content */}
           <div className="animate-slide-in-left">
-            <h2 className="text-4xl md:text-5xl font-playfair mb-8 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-display mb-8 leading-tight">
               At Ceetech Crafts, <span className="italic">we believe</span> furniture after all, do more than just <span className="italic">fill a space</span>. It could tell a story.
             </h2>
             

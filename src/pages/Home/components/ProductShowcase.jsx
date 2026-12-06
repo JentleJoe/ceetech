@@ -29,7 +29,7 @@ const ProductShowcase = () => {
             <div className="absolute inset-0 bg-gradient-to-br from-black/40 to-transparent"></div>
             
             <div className="absolute bottom-8 left-8 text-white">
-              <h3 className="text-3xl font-playfair mb-2">Custom Furniture Solutions</h3>
+              <h3 className="text-3xl font-display mb-2">Custom Furniture Solutions</h3>
               <p className="text-white/90 mb-4 max-w-sm">Tailored furniture designed to perfectly fit your space and lifestyle needs.</p>
               <a href="/furniture" className="text-white transition-colors duration-300 border-b border-white hover:border-ivory-gold pb-1 font-medium">
                 View Furniture
@@ -52,7 +52,7 @@ const ProductShowcase = () => {
             <div className="absolute inset-0 bg-gradient-to-br from-black/40 to-transparent"></div>
             
             <div className="absolute bottom-8 left-8 text-white">
-              <h3 className="text-3xl font-playfair mb-2">Professional Interior Services</h3>
+              <h3 className="text-3xl font-display mb-2">Professional Interior Services</h3>
               <p className="text-white/90 mb-4 max-w-sm">Complete interior design, POP ceilings, tiling, and renovation services.</p>
               <a href="/interiors" className="text-white transition-colors duration-300 border-b border-white hover:border-ivory-gold pb-1 font-medium">
                 View Interiors

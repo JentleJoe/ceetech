@@ -36,7 +36,7 @@ const About = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
           {/* Content */}
           <div className="animate-slide-in-left">
-            <h2 className="text-4xl md:text-5xl font-playfair mb-8 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-display mb-8 leading-tight">
               Leading <span className="italic">Furniture & Interior</span> Experts
             </h2>
             
@@ -77,7 +77,7 @@ const About = () => {
               
               {/* Floating stat card */}
               <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm rounded-xl p-4 shadow-lg">
-                <div className="text-2xl font-playfair font-semibold">5+</div>
+                <div className="text-2xl font-display font-semibold">5+</div>
                 <div className="text-sm text-muted-foreground">Years of Excellence</div>
               </div>
             </div>
@@ -95,7 +95,7 @@ const About = () => {
               <div className="bg-charcoal rounded-2xl p-6 mb-6 group-hover:bg-jet-black transition-colors duration-300 border border-ivory-gold/20">
                 <value.icon className="w-8 h-8 text-ivory-gold group-hover:text-white mx-auto transition-colors duration-300" />
               </div>
-              <h3 className="text-xl font-playfair text-charcoal mb-4 font-semibold">
+              <h3 className="text-xl font-display text-charcoal mb-4 font-semibold">
                 {value.title}
               </h3>
               <p className="text-charcoal/70 leading-relaxed">

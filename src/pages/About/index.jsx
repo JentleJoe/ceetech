@@ -88,7 +88,7 @@ const About = () => {
                 className="h-12 w-auto"
               />
             </div>
-            <h1 className="text-4xl md:text-6xl font-playfair text-white mb-6 drop-shadow-lg">
+            <h1 className="text-4xl md:text-6xl font-display text-white mb-6 drop-shadow-lg">
               About <span className="text-ivory-gold">Ceetech Crafts</span>
             </h1>
             <p className="text-lg md:text-xl text-white/90 leading-relaxed drop-shadow-md">
@@ -104,7 +104,7 @@ const About = () => {
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div>
-                <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-6">
+                <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-6">
                   Our Story
                 </h2>
                 <p className="text-lg text-charcoal/80 mb-6">
@@ -156,7 +156,7 @@ const About = () => {
                 className="h-10 w-auto"
               />
             </div>
-            <h2 className="text-3xl md:text-4xl font-playfair text-white mb-8">
+            <h2 className="text-3xl md:text-4xl font-display text-white mb-8">
               Our Mission
             </h2>
             <p className="text-xl text-gray-300 leading-relaxed mb-8">
@@ -187,7 +187,7 @@ const About = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal text-center mb-12">
               What We Do
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
@@ -236,7 +236,7 @@ const About = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal text-center mb-12">
               Why Choose Ceetech Crafts?
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -303,7 +303,7 @@ const About = () => {
       <section className="py-12 bg-white border-t border-gray-100">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h3 className="text-2xl font-playfair text-charcoal mb-4">See Our Work in Action</h3>
+            <h3 className="text-2xl font-display text-charcoal mb-4">See Our Work in Action</h3>
             <p className="text-charcoal/70 mb-6">
               Follow us on social media to see our latest projects, design inspirations, and furniture collections
             </p>
@@ -364,7 +364,7 @@ const About = () => {
                 className="h-10 w-auto"
               />
             </div>
-            <h2 className="text-3xl md:text-4xl font-playfair text-ivory-gold mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-ivory-gold mb-6">
               Ready to Start Your Project?
             </h2>
             <p className="text-xl text-white/90 mb-8 leading-relaxed">

@@ -30,10 +30,30 @@ light-cream / medium-gray, `accent` = warm-gold, `foreground` = charcoal,
 The old brown theme, the unused dark theme, and the legacy alias names
 (`warm-brown`, `light-tan`, `cream`, `sage`, `dark-brown`, `soft-beige`) are gone.
 
+## Typography
+
+- Headings: **Bodoni Moda** (`font-display`), default weight 500. A didone like
+  the old Playfair, but with optical sizing and finer craft; it carries the
+  gold-on-black luxury register.
+- Body and interface: **Albert Sans** (`font-sans`, the default). Geometric, with
+  round forms that echo the logo's lettering, and close to Inter's size so
+  existing layouts did not shrink.
+- Both are variable fonts, self-hosted from `public/fonts` (latin + latin-ext
+  subsets) with metric-matched local fallbacks in `src/index.css`. No Google
+  Fonts request.
+- Headings use `text-wrap: balance`; body text `text-wrap: pretty`.
+
+## Interaction defaults
+
+- Keyboard focus: 2px jet-black outline, offset 3px; ivory-gold inside `.on-dark`
+  regions (header, footer, floating social bar, dark pages).
+- Text selection: ivory-gold background, jet-black text.
+- `prefers-reduced-motion: reduce` collapses animations and transitions to their end state.
+- Social profile links live in `src/components/SocialLinks.jsx` (one source).
+
 ## Current state (before cleanup)
 
-- Fonts: Playfair Display (headings) + Inter (body), via Google Fonts.
-  Not brand-mandated; open to change.
+- Fonts were Playfair Display + Inter via Google Fonts (replaced, see Typography).
 - Radius: `--radius: 0.75rem`.
 - Usage is dominated by `charcoal` (~280 uses) and `ivory-gold` (~180);
   `jet-black` is barely used (~8) despite being a primary brand color.

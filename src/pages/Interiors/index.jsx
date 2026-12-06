@@ -398,7 +398,7 @@ const Interiors = () => {
                 className="h-12 w-auto"
               />
             </div>
-            <h1 className="text-4xl md:text-6xl font-playfair text-white mb-6 leading-tight drop-shadow-lg">
+            <h1 className="text-4xl md:text-6xl font-display text-white mb-6 leading-tight drop-shadow-lg">
               Professional <span className="text-ivory-gold italic">Interior Solutions</span>
             </h1>
             <p className="text-lg md:text-xl text-white/90 leading-relaxed mb-8 max-w-3xl mx-auto drop-shadow-md">
@@ -425,7 +425,7 @@ const Interiors = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-6">
               Our Interior Services
             </h2>
             <p className="text-lg text-charcoal/70 max-w-3xl mx-auto">
@@ -442,7 +442,7 @@ const Interiors = () => {
                 <div className="bg-ivory-gold w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-charcoal group-hover:scale-110 transition-all duration-300">
                   <category.mainIcon className="w-10 h-10 text-charcoal group-hover:text-ivory-gold transition-colors duration-300" />
                 </div>
-                <h3 className="text-2xl font-playfair text-charcoal mb-4 group-hover:text-charcoal transition-colors duration-300">{category.title}</h3>
+                <h3 className="text-2xl font-display text-charcoal mb-4 group-hover:text-charcoal transition-colors duration-300">{category.title}</h3>
                 <p className="text-charcoal/70 mb-6 group-hover:text-charcoal transition-colors duration-300">{category.description}</p>
                 <button 
                   onClick={() => {
@@ -523,7 +523,7 @@ const Interiors = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent group-hover:from-black/50 group-hover:via-black/20 transition-all duration-500"></div>
                   <div className="absolute bottom-6 left-6 text-white transform transition-all duration-500 group-hover:translate-y-[-8px]">
                     <div className="text-4xl mb-2 animate-bounce-gentle">{category.icon}</div>
-                    <h2 className="text-2xl md:text-3xl font-playfair font-bold mb-2 group-hover:text-ivory-gold transition-colors duration-300">
+                    <h2 className="text-2xl md:text-3xl font-display font-bold mb-2 group-hover:text-ivory-gold transition-colors duration-300">
                       {category.title}
                     </h2>
                   </div>
@@ -554,7 +554,7 @@ const Interiors = () => {
                           animation: 'slideInLeft 0.6s ease-out forwards'
                         }}
                       >
-                        <h3 className="text-xl font-playfair text-charcoal mb-4 group-hover:text-charcoal transition-colors duration-300">{service.name}</h3>
+                        <h3 className="text-xl font-display text-charcoal mb-4 group-hover:text-charcoal transition-colors duration-300">{service.name}</h3>
                         <div className="grid sm:grid-cols-2 gap-3">
                           {service.items.map((item, itemIndex) => (
                             <div 
@@ -574,7 +574,7 @@ const Interiors = () => {
                 {/* Benefits */}
                 <div>
                   <div className="bg-ivory-gold rounded-lg p-6 border border-ivory-gold/20">
-                    <h3 className="text-xl font-playfair text-charcoal mb-6">Why Choose Our Services?</h3>
+                    <h3 className="text-xl font-display text-charcoal mb-6">Why Choose Our Services?</h3>
                     <div className="space-y-4">
                       {category.benefits.map((benefit, benefitIndex) => (
                         <div key={benefitIndex} className="flex items-start">
@@ -603,7 +603,7 @@ const Interiors = () => {
                 className="h-10 w-auto"
               />
             </div>
-            <h2 className="text-3xl md:text-4xl font-playfair text-white mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-white mb-6">
               Our Work Process
             </h2>
             <p className="text-lg text-gray-300 max-w-3xl mx-auto">
@@ -633,7 +633,7 @@ const Interiors = () => {
                       <div className="hidden lg:block absolute top-8 left-full w-full h-0.5 bg-ivory-gold/30 transform -translate-y-1/2"></div>
                     )}
                   </div>
-                  <h3 className="text-lg font-playfair text-white mb-3 group-hover:text-ivory-gold transition-colors duration-300">{process.title}</h3>
+                  <h3 className="text-lg font-display text-white mb-3 group-hover:text-ivory-gold transition-colors duration-300">{process.title}</h3>
                   <p className="text-base text-gray-300 mb-4 group-hover:text-white transition-colors duration-300">{process.description}</p>
                   <div className="space-y-1">
                     {process.details.map((detail, detailIndex) => (
@@ -653,7 +653,7 @@ const Interiors = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-6">
               Why Choose Ceetech Interiors?
             </h2>
             <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
@@ -665,7 +665,7 @@ const Interiors = () => {
             {whyChooseUs.map((feature, index) => (
               <div key={index} className="text-center bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100">
                 <div className="text-4xl mb-4">{feature.icon}</div>
-                <h3 className="text-lg font-playfair text-charcoal mb-3">{feature.title}</h3>
+                <h3 className="text-lg font-display text-charcoal mb-3">{feature.title}</h3>
                 <p className="text-base text-charcoal/70">{feature.description}</p>
               </div>
             ))}
@@ -686,7 +686,7 @@ const Interiors = () => {
                 className="h-10 w-auto"
               />
             </div>
-            <h2 className="text-3xl md:text-4xl font-playfair text-ivory-gold mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-ivory-gold mb-6">
               Ready to Transform Your Interior?
             </h2>
             <p className="text-xl text-white/90 mb-8">

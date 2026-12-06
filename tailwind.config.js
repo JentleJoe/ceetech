@@ -70,8 +70,9 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			fontFamily: {
-				playfair: ['Playfair Display', 'Playfair Display Fallback', ...defaultTheme.fontFamily.serif],
-				inter: ['Inter', 'Inter Fallback', ...defaultTheme.fontFamily.sans],
+				// Headings: Bodoni Moda. Body and UI: Albert Sans. Both self-hosted from /public/fonts.
+				display: ['Bodoni Moda', 'Bodoni Moda Fallback', ...defaultTheme.fontFamily.serif],
+				sans: ['Albert Sans', 'Albert Sans Fallback', ...defaultTheme.fontFamily.sans],
 			},
 			keyframes: {
 				'fade-in-up': {

@@ -132,7 +132,7 @@ const CustomerReviews = () => {
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <div className="text-center mb-16 animate-fade-in-up">
-          <h2 className="text-4xl md:text-5xl font-playfair text-charcoal mb-6 leading-tight">
+          <h2 className="text-4xl md:text-5xl font-display text-charcoal mb-6 leading-tight">
             What Our <span className="italic text-charcoal/80">Customers</span> Say
           </h2>
           <p className="text-lg text-charcoal/70 max-w-2xl mx-auto leading-relaxed">
@@ -144,7 +144,7 @@ const CustomerReviews = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
           {stats.map((stat, index) => (
             <div key={index} className="text-center">
-              <div className="text-3xl md:text-4xl font-playfair text-charcoal font-semibold mb-2">
+              <div className="text-3xl md:text-4xl font-display text-charcoal font-semibold mb-2">
                 {stat.number}
               </div>
               <div className="text-charcoal/70 font-medium">
@@ -193,7 +193,7 @@ const CustomerReviews = () => {
         {/* Elfsight Google Reviews Widget */}
         <div className="mb-16" ref={widgetSectionRef}>
           <div className="text-center mb-8">
-            <h3 className="text-2xl md:text-3xl font-playfair text-charcoal mb-2">
+            <h3 className="text-2xl md:text-3xl font-display text-charcoal mb-2">
               Verified Google Reviews
             </h3>
             <p className="text-charcoal/70">See what our customers are saying on Google</p>
@@ -226,7 +226,7 @@ const CustomerReviews = () => {
         {/* Call to Action */}
         <div className="text-center animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
           <div className="bg-charcoal/95 backdrop-blur-sm rounded-2xl p-8 shadow-xl max-w-2xl mx-auto border border-ivory-gold/20">
-            <h3 className="text-2xl font-playfair text-ivory-gold mb-4">
+            <h3 className="text-2xl font-display text-ivory-gold mb-4">
               Join Our Community of Satisfied Customers
             </h3>
             <p className="text-white/80 mb-6 leading-relaxed">

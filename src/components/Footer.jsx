@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Newsletter Section */}
           <div className="lg:col-span-2">
-            <h3 className="text-3xl font-playfair mb-4">Stay Inspired. Stay Connected.</h3>
+            <h3 className="text-3xl font-display mb-4">Stay Inspired. Stay Connected.</h3>
             <p className="text-gray-300 mb-6 leading-relaxed">
               Be the first to discover our latest collections, design insights, and exclusive offers. Join our community of design enthusiasts and craftmanship lovers.
             </p>
@@ -57,7 +57,7 @@ const Footer = () => {
         {/* Bottom Section */}
         <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center space-x-8 mb-6 md:mb-0">
-            <div className="text-2xl font-playfair font-semibold">Ceetech Crafts</div>
+            <div className="text-2xl font-display font-semibold">Ceetech Crafts</div>
             <div className="flex space-x-4">
               <a href="https://www.facebook.com/share/15y5a4wA4b/" target="_blank" rel="noopener noreferrer" aria-label="Visit Ceetech Crafts on Facebook" title="Visit Ceetech Crafts on Facebook">
                 <Facebook className="w-5 h-5 text-gray-300 cursor-pointer transition-colors duration-300" />

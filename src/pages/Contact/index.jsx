@@ -237,7 +237,7 @@ const Contact = () => {
               className="h-12 w-auto"
             />
           </div>
-          <h1 className="text-4xl md:text-6xl font-playfair mb-6 leading-tight text-white drop-shadow-lg">
+          <h1 className="text-4xl md:text-6xl font-display mb-6 leading-tight text-white drop-shadow-lg">
             Get in <span className="italic">Touch</span>
           </h1>
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
@@ -252,7 +252,7 @@ const Contact = () => {
           <div className="max-w-6xl mx-auto">
             {/* Section Header */}
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-4">
+              <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-4">
                 Let's Connect
               </h2>
               <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
@@ -318,7 +318,7 @@ const Contact = () => {
 
             {/* Quick Actions Section */}
             <div className="bg-white rounded-2xl p-8 shadow-lg mb-16">
-              <h3 className="text-2xl font-playfair text-charcoal mb-6 text-center">
+              <h3 className="text-2xl font-display text-charcoal mb-6 text-center">
                 Quick Actions
               </h3>
               
@@ -383,7 +383,7 @@ const Contact = () => {
 
             {/* Social Media */}
             <div className="text-center mb-16">
-              <h3 className="text-2xl font-playfair text-charcoal mb-6">Follow Our Journey</h3>
+              <h3 className="text-2xl font-display text-charcoal mb-6">Follow Our Journey</h3>
               <p className="text-charcoal/70 mb-8 max-w-2xl mx-auto">
                 Stay updated with our latest projects, design inspirations, and furniture collections
               </p>
@@ -416,7 +416,7 @@ const Contact = () => {
 
           {/* All Locations Section */}
           <div className="mb-16">
-            <h3 className="text-2xl font-playfair text-charcoal mb-4 text-center">Our Locations in Benin City</h3>
+            <h3 className="text-2xl font-display text-charcoal mb-4 text-center">Our Locations in Benin City</h3>
             <p className="text-charcoal/70 text-center mb-8 max-w-2xl mx-auto">
               Visit us at any of our locations. Our factory showroom is our primary location with the full collection and manufacturing facility.
             </p>
@@ -516,7 +516,7 @@ const Contact = () => {
           {/* Factory Location Map */}
           <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
             <div className="p-8 pb-0">
-              <h3 className="text-2xl font-playfair text-charcoal mb-4 text-center">Factory & Main Showroom Location</h3>
+              <h3 className="text-2xl font-display text-charcoal mb-4 text-center">Factory & Main Showroom Location</h3>
               <p className="text-charcoal/70 text-center mb-6 max-w-2xl mx-auto">
                 Experience our furniture collections in person at our main factory location. See the quality, craftsmanship, and manufacturing process up close.
               </p>
@@ -610,7 +610,7 @@ const Contact = () => {
       <section id="faq" className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-4">Frequently Asked Questions</h2>
             <p className="text-charcoal/70">Answers to common questions about our services, locations and processes. If you need more detail, please contact us.</p>
           </div>
 
@@ -629,7 +629,7 @@ const Contact = () => {
                 className="h-10 w-auto"
               />
             </div>
-            <h2 className="text-3xl md:text-4xl font-playfair mb-6 text-ivory-gold">
+            <h2 className="text-3xl md:text-4xl font-display mb-6 text-ivory-gold">
               Ready to Transform Your Space?
             </h2>
             <p className="text-xl text-white/90 mb-8 leading-relaxed">

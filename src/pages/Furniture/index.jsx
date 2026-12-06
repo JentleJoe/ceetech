@@ -447,7 +447,7 @@ const Furniture = () => {
                 className="h-12 w-auto"
               />
             </div>
-            <h1 className="text-4xl md:text-6xl font-playfair text-white mb-6 leading-tight drop-shadow-lg">
+            <h1 className="text-4xl md:text-6xl font-display text-white mb-6 leading-tight drop-shadow-lg">
               Ceetech Crafts <span className="text-ivory-gold italic">Furniture Solutions</span>
             </h1>
             <p className="text-lg md:text-xl text-white/90 leading-relaxed mb-8 max-w-3xl mx-auto drop-shadow-md">
@@ -474,7 +474,7 @@ const Furniture = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-6">
               Our Furniture Services
             </h2>
             <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
@@ -487,7 +487,7 @@ const Furniture = () => {
               <div className="bg-ivory-gold w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Building className="w-10 h-10 text-charcoal" />
               </div>
-              <h3 className="text-2xl font-playfair text-charcoal mb-4">Commercial Furniture</h3>
+              <h3 className="text-2xl font-display text-charcoal mb-4">Commercial Furniture</h3>
               <p className="text-charcoal/70 mb-6">
                 Complete furniture solutions for offices, schools, hotels, and healthcare facilities. Built for durability and designed for productivity.
               </p>
@@ -500,7 +500,7 @@ const Furniture = () => {
               <div className="bg-ivory-gold w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Home className="w-10 h-10 text-charcoal" />
               </div>
-              <h3 className="text-2xl font-playfair text-charcoal mb-4">Residential Furniture</h3>
+              <h3 className="text-2xl font-display text-charcoal mb-4">Residential Furniture</h3>
               <p className="text-charcoal/70 mb-6">
                 Custom furniture for your home including kitchen cabinets, wardrobes, TV consoles, sofas, and unique pieces tailored to your lifestyle.
               </p>
@@ -523,7 +523,7 @@ const Furniture = () => {
                 className="h-10 w-auto"
               />
             </div>
-            <h2 className="text-3xl md:text-5xl font-playfair text-white mb-6">
+            <h2 className="text-3xl md:text-5xl font-display text-white mb-6">
               Commercial Furniture Solutions
             </h2>
             <p className="text-lg md:text-xl text-gray-300 max-w-4xl mx-auto">
@@ -558,7 +558,7 @@ const Furniture = () => {
                 {/* Content */}
                 <div className={`${index % 2 === 1 ? 'lg:col-start-1' : ''}`}>
                   <div className="bg-white rounded-xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300">
-                    <h3 className="text-2xl md:text-3xl font-playfair text-charcoal mb-4">{category.title}</h3>
+                    <h3 className="text-2xl md:text-3xl font-display text-charcoal mb-4">{category.title}</h3>
                     <p className="text-lg text-charcoal/70 mb-6">{category.description}</p>
                     
                     <div className="grid sm:grid-cols-2 gap-4 mb-6">
@@ -587,7 +587,7 @@ const Furniture = () => {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
-            <h2 className="text-3xl md:text-5xl font-playfair text-charcoal mb-6">
+            <h2 className="text-3xl md:text-5xl font-display text-charcoal mb-6">
               Residential Furniture Collection
             </h2>
             <p className="text-lg md:text-xl text-charcoal/70 max-w-4xl mx-auto">
@@ -613,7 +613,7 @@ const Furniture = () => {
                   <div className="absolute bottom-4 left-4 right-4">
                     <div className="text-white">
                       <div className="text-2xl mb-2">{category.icon}</div>
-                      <h3 className="text-xl font-playfair font-bold">{category.title}</h3>
+                      <h3 className="text-xl font-display font-bold">{category.title}</h3>
                     </div>
                   </div>
                 </div>
@@ -654,7 +654,7 @@ const Furniture = () => {
                 className="h-10 w-auto"
               />
             </div>
-            <h2 className="text-3xl md:text-4xl font-playfair text-white mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-white mb-6">
               Our Delivery Process
             </h2>
             <p className="text-lg text-gray-300 max-w-3xl mx-auto">
@@ -677,7 +677,7 @@ const Furniture = () => {
                       <div className="hidden md:block absolute top-8 left-full w-full h-0.5 bg-charcoal/30 transform -translate-y-1/2"></div>
                     )}
                   </div>
-                  <h3 className="text-lg font-playfair text-white mb-3">{process.title}</h3>
+                  <h3 className="text-lg font-display text-white mb-3">{process.title}</h3>
                   <p className="text-sm text-gray-300 mb-4">{process.description}</p>
                   <div className="space-y-1">
                     {process.details.map((detail, detailIndex) => (
@@ -697,7 +697,7 @@ const Furniture = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-6">
               Why Choose Ceetech Crafts?
             </h2>
             <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
@@ -709,7 +709,7 @@ const Furniture = () => {
             {whyChooseUs.map((feature, index) => (
               <div key={index} className="text-center">
                 <div className="text-4xl mb-4">{feature.icon}</div>
-                <h3 className="text-lg font-playfair text-charcoal mb-3">{feature.title}</h3>
+                <h3 className="text-lg font-display text-charcoal mb-3">{feature.title}</h3>
                 <p className="text-sm text-charcoal/70">{feature.description}</p>
               </div>
             ))}
@@ -720,7 +720,7 @@ const Furniture = () => {
       <section className="py-16 bg-soft-gold">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-5 text-center">
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-5 text-center">
               Furniture Showroom and Manufacturing in Benin City
             </h2>
             <p className="text-lg text-charcoal/80 mb-8 text-center max-w-4xl mx-auto">
@@ -729,19 +729,19 @@ const Furniture = () => {
 
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-white rounded-xl p-6 border border-ivory-gold/40 shadow-sm">
-                <h3 className="text-xl font-playfair text-charcoal mb-3">Furniture Maker in Benin</h3>
+                <h3 className="text-xl font-display text-charcoal mb-3">Furniture Maker in Benin</h3>
                 <p className="text-charcoal/75 text-sm">
                   We design and build custom furniture with precision joinery, durable materials, and finishing options for modern and classic spaces.
                 </p>
               </div>
               <div className="bg-white rounded-xl p-6 border border-ivory-gold/40 shadow-sm">
-                <h3 className="text-xl font-playfair text-charcoal mb-3">Ready-Made Showroom Furniture</h3>
+                <h3 className="text-xl font-display text-charcoal mb-3">Ready-Made Showroom Furniture</h3>
                 <p className="text-charcoal/75 text-sm">
                   Visit our Benin City showroom for ready-made sofas, wardrobes, dining sets, office desks, and other furniture pieces available for immediate selection.
                 </p>
               </div>
               <div className="bg-white rounded-xl p-6 border border-ivory-gold/40 shadow-sm">
-                <h3 className="text-xl font-playfair text-charcoal mb-3">Trusted Furniture Company</h3>
+                <h3 className="text-xl font-display text-charcoal mb-3">Trusted Furniture Company</h3>
                 <p className="text-charcoal/75 text-sm">
                   From consultation and design to production and delivery, we provide end-to-end furniture solutions for residential and commercial clients.
                 </p>
@@ -762,7 +762,7 @@ const Furniture = () => {
                 className="h-10 w-auto"
               />
             </div>
-            <h2 className="text-3xl md:text-4xl font-playfair text-ivory-gold mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-ivory-gold mb-6">
               Ready to Transform Your Space?
             </h2>
             <p className="text-xl text-white/90 mb-8">

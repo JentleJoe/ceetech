@@ -17,7 +17,7 @@ const StayClose = () => {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4">
         <div className="max-w-2xl">
-          <h2 className="text-white font-playfair text-5xl md:text-6xl font-light leading-tight mb-8 animate-fade-in-up">
+          <h2 className="text-white font-display text-5xl md:text-6xl font-light leading-tight mb-8 animate-fade-in-up">
             Stay Close to the Craft
           </h2>
           

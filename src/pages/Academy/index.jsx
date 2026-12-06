@@ -174,7 +174,7 @@ const Academy = () => {
                 className="h-12 w-auto"
               />
             </div>
-            <h1 className="text-4xl md:text-6xl font-playfair text-white mb-6 drop-shadow-lg">
+            <h1 className="text-4xl md:text-6xl font-display text-white mb-6 drop-shadow-lg">
               Ceetech Crafts <span className="text-ivory-gold">Academy</span>
             </h1>
             <p className="text-lg md:text-xl text-white/90 leading-relaxed mb-8 drop-shadow-md">
@@ -199,7 +199,7 @@ const Academy = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal text-center mb-12">
               Why Choose Our Academy?
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -222,7 +222,7 @@ const Academy = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-4">
+              <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-4">
                 Our Training Programs
               </h2>
               <p className="text-lg text-charcoal/80 max-w-3xl mx-auto">
@@ -235,7 +235,7 @@ const Academy = () => {
                   {/* Program Header */}
                   <div className={`p-6 text-center ${index === 0 ? 'bg-gradient-to-br from-green-50 to-green-100' : 'bg-gradient-to-br from-amber-50 to-amber-100'}`}>
                     <div className="text-4xl mb-3">{program.icon}</div>
-                    <h3 className="text-2xl font-playfair text-charcoal mb-2">{program.title}</h3>
+                    <h3 className="text-2xl font-display text-charcoal mb-2">{program.title}</h3>
                     <p className="text-charcoal font-semibold mb-3">{program.subtitle}</p>
                     <div className="flex items-center justify-center text-charcoal/70 mb-2">
                       <Clock className="w-4 h-4 mr-2" />
@@ -309,7 +309,7 @@ const Academy = () => {
             {/* Additional Info */}
             <div className="mt-16 bg-white rounded-2xl p-8 shadow-lg">
               <div className="text-center mb-8">
-                <h3 className="text-2xl font-playfair text-charcoal mb-4">What Makes Our Academy Special?</h3>
+                <h3 className="text-2xl font-display text-charcoal mb-4">What Makes Our Academy Special?</h3>
                 <p className="text-charcoal/80 max-w-3xl mx-auto">
                   Our academy is located right within our active furniture factory, giving students unparalleled access to real-world furniture production environments.
                 </p>
@@ -353,7 +353,7 @@ const Academy = () => {
                 className="h-10 w-auto"
               />
             </div>
-            <h2 className="text-3xl md:text-4xl font-playfair text-ivory-gold mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-ivory-gold mb-6">
               Ready to Start Your Journey?
             </h2>
             <p className="text-xl text-white/90 mb-8">
@@ -386,7 +386,7 @@ const Academy = () => {
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-playfair text-charcoal mb-6">
+            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-6">
               Why Learners Choose Our Furniture Academy in Benin
             </h2>
             <p className="text-lg text-charcoal/80 max-w-4xl mx-auto mb-8">

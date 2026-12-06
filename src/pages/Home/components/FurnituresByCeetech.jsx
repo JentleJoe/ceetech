@@ -158,7 +158,7 @@ const FurnituresByCeetech = () => {
               alt="Ceetech Logo" 
               className="h-8 w-auto mr-3"
             />
-            <h2 className="text-4xl md:text-5xl font-playfair">
+            <h2 className="text-4xl md:text-5xl font-display">
               Ceetech Crafts Furnitures
             </h2>
           </div>
@@ -236,7 +236,7 @@ const FurnituresByCeetech = () => {
         {/* Enhanced CTA Section */}
         <div className="text-center mt-16">
           <div className="bg-charcoal/95 backdrop-blur-sm rounded-2xl p-8 shadow-xl max-w-md mx-auto border border-ivory-gold/20">
-            <h3 className="text-xl font-playfair text-ivory-gold mb-3">Need Custom Furniture?</h3>
+            <h3 className="text-xl font-display text-ivory-gold mb-3">Need Custom Furniture?</h3>
             <p className="text-white/80 mb-6 text-sm">Let us create something unique for your space</p>
             <a
               href="/furniture"

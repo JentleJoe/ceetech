@@ -163,7 +163,7 @@ const InteriorsByCeetech = () => {
               alt="Ceetech Logo" 
               className="h-8 w-auto mr-3"
             />
-            <h2 className="text-4xl md:text-5xl font-playfair">
+            <h2 className="text-4xl md:text-5xl font-display">
               Ceetech Crafts Interiors
             </h2>
           </div>
@@ -246,7 +246,7 @@ const InteriorsByCeetech = () => {
         {/* Enhanced CTA Section */}
         <div className="text-center mt-16">
           <div className="bg-charcoal/95 backdrop-blur-sm rounded-2xl p-8 shadow-xl max-w-md mx-auto border border-ivory-gold/20">
-            <h3 className="text-xl font-playfair text-ivory-gold mb-3">Ready for a Makeover?</h3>
+            <h3 className="text-xl font-display text-ivory-gold mb-3">Ready for a Makeover?</h3>
             <p className="text-white/80 mb-6 text-sm">Transform your space with our professional interior services</p>
             <a
               href="/interiors"
