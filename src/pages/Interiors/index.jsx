@@ -1,302 +1,251 @@
 import Header from '../../layout/Header'
 import Footer from '../../layout/Footer'
-import { 
-  ArrowRight, CheckCircle, Users, Eye, Wrench, Truck, 
-  Paintbrush, Brush, Palette, Layers, Grid, Square, 
-  Blinds, Sun, Lightbulb, Wind, Sparkles, Home,
-  MessageCircle, Phone
-} from 'lucide-react'
-import logoIconGold from '../../assets/logoIconGold.png'
-import logoIconWhite from '../../assets/logoIconWhite.png'
+import { Link } from 'react-router-dom'
+import { ArrowDown, Check, Phone } from 'lucide-react'
 import OptimizedPicture from '../../components/OptimizedPicture'
+import SEO from '../../components/SEO'
+import FAQAccordion from '../../components/FAQAccordion'
 
 // Import images
-import paintingAvif from '../../assets/painting2.jpg?w=320;480;640;768;960;1200;1500&format=avif&as=srcset&withoutEnlargement'
-import paintingWebp from '../../assets/painting2.jpg?w=320;480;640;768;960;1200;1500&format=webp&as=srcset&withoutEnlargement'
-import paintingJpgSrcSet from '../../assets/painting2.jpg?w=320;480;640;768;960;1200;1500&format=jpg&as=srcset&withoutEnlargement'
-import paintingJpg from '../../assets/painting2.jpg?w=768&format=jpg&withoutEnlargement'
-import stampedeAvif from '../../assets/stampede.jpg?w=320;480;640;768;960;1200;1500&format=avif&as=srcset&withoutEnlargement'
-import stampedeWebp from '../../assets/stampede.jpg?w=320;480;640;768;960;1200;1500&format=webp&as=srcset&withoutEnlargement'
-import stampedeJpgSrcSet from '../../assets/stampede.jpg?w=320;480;640;768;960;1200;1500&format=jpg&as=srcset&withoutEnlargement'
+import popCeilingAvif from '../../assets/pop-ceiling.jpg?w=480;640;768;960;1280&format=avif&as=srcset&withoutEnlargement'
+import popCeilingWebp from '../../assets/pop-ceiling.jpg?w=480;640;768;960;1280&format=webp&as=srcset&withoutEnlargement'
+import popCeilingJpgSrcSet from '../../assets/pop-ceiling.jpg?w=480;640;768;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import popCeilingJpg from '../../assets/pop-ceiling.jpg?w=768&format=jpg&withoutEnlargement'
+import stampedeAvif from '../../assets/stampede.jpg?w=480;640;768;960;1200;1500&format=avif&as=srcset&withoutEnlargement'
+import stampedeWebp from '../../assets/stampede.jpg?w=480;640;768;960;1200;1500&format=webp&as=srcset&withoutEnlargement'
+import stampedeJpgSrcSet from '../../assets/stampede.jpg?w=480;640;768;960;1200;1500&format=jpg&as=srcset&withoutEnlargement'
 import stampedeJpg from '../../assets/stampede.jpg?w=768&format=jpg&withoutEnlargement'
-import windowBlindAvif from '../../assets/window-blind.jpg?w=320;480;640;768;960;1200;1500&format=avif&as=srcset&withoutEnlargement'
-import windowBlindWebp from '../../assets/window-blind.jpg?w=320;480;640;768;960;1200;1500&format=webp&as=srcset&withoutEnlargement'
-import windowBlindJpgSrcSet from '../../assets/window-blind.jpg?w=320;480;640;768;960;1200;1500&format=jpg&as=srcset&withoutEnlargement'
-import windowBlindJpg from '../../assets/window-blind.jpg?w=768&format=jpg&withoutEnlargement'
+import lightingAvif from '../../assets/lightning.jpg?w=480;640;768;960;1200;1500&format=avif&as=srcset&withoutEnlargement'
+import lightingWebp from '../../assets/lightning.jpg?w=480;640;768;960;1200;1500&format=webp&as=srcset&withoutEnlargement'
+import lightingJpgSrcSet from '../../assets/lightning.jpg?w=480;640;768;960;1200;1500&format=jpg&as=srcset&withoutEnlargement'
+import lightingJpg from '../../assets/lightning.jpg?w=768&format=jpg&withoutEnlargement'
 import interiorBgAvif from '../../assets/interiror.jpg?w=640;960;1280;1600;1920;2500&format=avif&as=srcset&withoutEnlargement'
 import interiorBgWebp from '../../assets/interiror.jpg?w=640;960;1280;1600;1920;2500&format=webp&as=srcset&withoutEnlargement'
 import interiorBgJpgSrcSet from '../../assets/interiror.jpg?w=640;960;1280;1600;1920;2500&format=jpg&as=srcset&withoutEnlargement'
 import interiorBgJpg from '../../assets/interiror.jpg?w=1600&format=jpg&withoutEnlargement'
-import SEO from '../../components/SEO'
 
-const INTERIOR_CATEGORY_IMAGE_SIZES = '(max-width: 768px) 100vw, (max-width: 1280px) 90vw, 1280px'
+// Desktop crops these landscape photos to a square, so the browser needs more width than the column.
+const CHAPTER_IMAGE_SIZES = '(max-width: 1023px) 100vw, 960px'
 
-const paintingImg = {
-  avifSrcSet: paintingAvif,
-  webpSrcSet: paintingWebp,
-  fallbackSrcSet: paintingJpgSrcSet,
-  fallbackSrc: paintingJpg,
-}
+const faqs = [
+  {
+    question: 'Do you provide interior design services in Benin City?',
+    answer: 'Yes. We offer complete interior finishing and design services across Benin City and Edo State.',
+  },
+  {
+    question: 'Can you handle POP, painting and tiling projects?',
+    answer: 'Yes. Our team handles POP work, professional painting, tiling, and other interior finishes.',
+  },
+  {
+    question: 'Do you work with residential and commercial clients?',
+    answer: 'Yes. We serve homes, offices, hotels, and public buildings with tailored interior solutions.',
+  },
+]
 
-const stampedeImg = {
-  avifSrcSet: stampedeAvif,
-  webpSrcSet: stampedeWebp,
-  fallbackSrcSet: stampedeJpgSrcSet,
-  fallbackSrc: stampedeJpg,
-}
+const interiorsSeoSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Interior Design Services in Benin City',
+    serviceType: 'Interior Design, POP Work, Tiling, Window Treatments',
+    provider: {
+      '@type': 'LocalBusiness',
+      name: 'Ceetech Crafts',
+      url: 'https://ceetechcrafts.com',
+      telephone: '+234-906-961-6141',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '2nd Entrance Evbuabogun sawmill opposite ekae market, Sapele Rd',
+        addressLocality: 'Benin City',
+        addressRegion: 'Edo State',
+        addressCountry: 'NG',
+      },
+    },
+    areaServed: ['Benin City', 'Edo State'],
+    offers: {
+      '@type': 'OfferCatalog',
+      name: 'Interior Design & Finishing Services',
+      itemListElement: [
+        { '@type': 'Offer', name: 'POP & Painting' },
+        { '@type': 'Offer', name: 'Tiling & Stampede Flooring' },
+        { '@type': 'Offer', name: 'Window Treatments & Lighting' },
+      ],
+    },
+    url: 'https://ceetechcrafts.com/interiors',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    // Same data as the visible FAQ below, so the markup always matches the page.
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  },
+]
 
-const windowBlindImg = {
-  avifSrcSet: windowBlindAvif,
-  webpSrcSet: windowBlindWebp,
-  fallbackSrcSet: windowBlindJpgSrcSet,
-  fallbackSrc: windowBlindJpg,
-}
+const interiorCategories = [
+  {
+    id: 'pop-painting',
+    title: 'POP & Painting',
+    summary: 'Ceilings, wall panels, moldings and paint finishes',
+    description:
+      'Professional Plaster of Paris work and premium painting services to transform your walls and ceilings.',
+    image: {
+      avifSrcSet: popCeilingAvif,
+      webpSrcSet: popCeilingWebp,
+      fallbackSrcSet: popCeilingJpgSrcSet,
+      fallbackSrc: popCeilingJpg,
+    },
+    alt: 'Stepped POP ceiling with recessed lights',
+    services: [
+      {
+        name: 'POP (Plaster of Paris) Work',
+        items: [
+          'False Ceiling Design & Installation',
+          'Decorative Wall Panels',
+          'Cornices & Moldings',
+          'Archways & Columns',
+          '3D Wall Textures',
+          'Custom POP Designs',
+        ],
+      },
+      {
+        name: 'Professional Painting Services',
+        items: [
+          'Interior Wall Painting',
+          'Exterior Building Painting',
+          'Texture & Designer Paints',
+          'Emulsion & Distemper',
+          'Wood & Metal Painting',
+          'Wallpaper Installation',
+        ],
+      },
+    ],
+    benefits: ['Dust-free, clean work environment', 'Expert color consultation', 'Professional surface preparation'],
+  },
+  {
+    id: 'tiling-flooring',
+    title: 'Tiling & Stampede Flooring',
+    summary: 'Floor and wall tiles, stampede and polished concrete',
+    description: 'Expert tiling and modern stampede flooring solutions for durable and beautiful surfaces.',
+    image: {
+      avifSrcSet: stampedeAvif,
+      webpSrcSet: stampedeWebp,
+      fallbackSrcSet: stampedeJpgSrcSet,
+      fallbackSrc: stampedeJpg,
+    },
+    alt: 'Sunlit room with a polished herringbone floor',
+    services: [
+      {
+        name: 'Professional Tiling Services',
+        items: [
+          'Floor Tile Installation',
+          'Wall Tile Installation',
+          'Bathroom & Kitchen Tiling',
+          'Mosaic & Designer Tiles',
+          'Marble & Granite Tiling',
+          'Outdoor & Patio Tiling',
+        ],
+      },
+      {
+        name: 'Stampede Flooring Solutions',
+        items: [
+          'Residential Stampede Floors',
+          'Commercial Stampede Surfaces',
+          'Decorative Concrete Floors',
+          'Polished Concrete Finishes',
+          'Industrial Floor Coatings',
+          'Floor Repairs & Maintenance',
+        ],
+      },
+    ],
+    benefits: ['Water-resistant, durable materials', 'Wide range of designs and patterns', 'Finishes that are easy to maintain'],
+  },
+  {
+    id: 'windows-lighting',
+    title: 'Curtains, Blinds & Lighting',
+    summary: 'Window treatments and lighting, measured and installed',
+    description: 'Complete window treatment and lighting solutions to enhance comfort and ambiance in your space.',
+    image: {
+      avifSrcSet: lightingAvif,
+      webpSrcSet: lightingWebp,
+      fallbackSrcSet: lightingJpgSrcSet,
+      fallbackSrc: lightingJpg,
+    },
+    alt: 'Living room with a slatted wall, blinds and warm LED lighting',
+    services: [
+      {
+        name: 'Window Treatments',
+        items: [
+          'Custom Curtains & Drapes',
+          'Vertical & Horizontal Blinds',
+          'Roman & Roller Blinds',
+          'Motorized Window Blinds',
+          'Outdoor Awnings & Shades',
+          'Commercial Window Solutions',
+        ],
+      },
+      {
+        name: 'Lighting Solutions',
+        items: [
+          'LED Lighting Installation',
+          'Decorative Light Fixtures',
+          'Recessed & Track Lighting',
+          'Chandelier Installation',
+          'Smart Lighting Systems',
+          'Emergency & Security Lighting',
+        ],
+      },
+    ],
+    benefits: ['Custom window measurements', 'UV protection and privacy control', 'Energy-efficient lighting'],
+  },
+]
 
+const workProcess = [
+  {
+    title: 'Site Consultation',
+    description: 'A free visit to assess your space, understand what you need, and talk through budget and timeline.',
+  },
+  {
+    title: 'Design & Planning',
+    description: 'We choose materials and colors with you, show you how the finished space will look, and agree a schedule.',
+  },
+  {
+    title: 'Execution',
+    description: 'Our craftsmen do the work with premium materials, checking progress and quality as they go.',
+  },
+  {
+    title: 'Final Inspection',
+    description: 'We walk through the finished work with you, handle any touch-ups, and issue a completion certificate.',
+  },
+]
 
+const whyChooseUs = [
+  { title: 'Expert Craftsmanship', description: 'Skilled professionals with years of experience in interior finishing.' },
+  { title: 'Quality Materials', description: 'We use premium brands and high-quality materials for lasting results.' },
+  { title: 'Timely Completion', description: 'Projects finished on schedule, with minimal disruption to your daily routine.' },
+  { title: 'Competitive Pricing', description: 'Fair, transparent pricing with detailed quotations and no hidden costs.' },
+  { title: 'After-Sales Support', description: 'Warranty and ongoing maintenance support for all our work.' },
+  { title: 'Clean Work Environment', description: 'Dust-free, organized work practices that keep your space clean during the project.' },
+]
+
+const WHATSAPP_HREF =
+  'https://wa.me/2348138461999?text=Hello%20Ceetech%20Crafts%2C%20I%27d%20like%20to%20schedule%20a%20free%20consultation%20for%20interior%20design%20services'
+
+const WhatsAppIcon = ({ className }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.567-.01-.197 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.785" />
+  </svg>
+)
+
+const primaryButton =
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black transition-colors duration-200 hover:bg-warm-gold'
 
 const Interiors = () => {
-  const interiorsSeoSchema = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Interior Design Services in Benin City',
-      serviceType: 'Interior Design, POP Work, Tiling, Window Treatments',
-      provider: {
-        '@type': 'LocalBusiness',
-        name: 'Ceetech Crafts',
-        url: 'https://ceetechcrafts.com',
-        telephone: '+234-906-961-6141',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: '2nd Entrance Evbuabogun sawmill opposite ekae market, Sapele Rd',
-          addressLocality: 'Benin City',
-          addressRegion: 'Edo State',
-          addressCountry: 'NG'
-        }
-      },
-      areaServed: ['Benin City', 'Edo State'],
-      offers: {
-        '@type': 'OfferCatalog',
-        name: 'Interior Design & Finishing Services',
-        itemListElement: [
-          { '@type': 'Offer', name: 'POP & Painting' },
-          { '@type': 'Offer', name: 'Tiling & Stampede Flooring' },
-          { '@type': 'Offer', name: 'Window Treatments & Lighting' }
-        ]
-      },
-      url: 'https://ceetechcrafts.com/interiors'
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Do you provide interior design services in Benin City?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Yes. We offer complete interior finishing and design services across Benin City and Edo State.' }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can you handle POP, painting and tiling projects?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Yes. Our team handles POP work, professional painting, tiling, and other interior finishes.' }
-        },
-        {
-          '@type': 'Question',
-          name: 'Do you work with residential and commercial clients?',
-          acceptedAnswer: { '@type': 'Answer', text: 'Yes. We serve homes, offices, hotels, and public buildings with tailored interior solutions.' }
-        }
-      ]
-    }
-  ]
-
-  const interiorCategories = [
-    {
-      title: "POP & Painting",
-      description: "Professional plaster of paris work and premium painting services to transform your walls and ceilings",
-      icon: "🎨",
-      mainIcon: Paintbrush,
-      image: paintingImg,
-      services: [
-        {
-          name: "POP (Plaster of Paris) Work",
-          items: [
-            "False Ceiling Design & Installation",
-            "Decorative Wall Panels",
-            "Cornices & Moldings",
-            "Archways & Columns",
-            "3D Wall Textures",
-            "Custom POP Designs"
-          ]
-        },
-        {
-          name: "Professional Painting Services",
-          items: [
-            "Interior Wall Painting",
-            "Exterior Building Painting",
-            "Texture & Designer Paints",
-            "Emulsion & Distemper",
-            "Wood & Metal Painting",
-            "Wall Paper Installation"
-          ]
-        }
-      ],
-      benefits: [
-        "Dust-free & clean work environment",
-        "Premium quality paints & materials",
-        "Expert color consultation",
-        "Long-lasting finish guarantee",
-        "Professional surface preparation",
-        "Timely project completion"
-      ]
-    },
-    {
-      title: "Tiling & Stampede Floor",
-      description: "Expert tiling and modern stampede flooring solutions for durable and beautiful surfaces",
-      icon: "🏗️",
-      mainIcon: Grid,
-      image: stampedeImg,
-      services: [
-        {
-          name: "Professional Tiling Services",
-          items: [
-            "Floor Tile Installation",
-            "Wall Tile Installation",
-            "Bathroom & Kitchen Tiling",
-            "Mosaic & Designer Tiles",
-            "Marble & Granite Tiling",
-            "Outdoor & Patio Tiling"
-          ]
-        },
-        {
-          name: "Stampede Flooring Solutions",
-          items: [
-            "Residential Stampede Floors",
-            "Commercial Stampede Surfaces",
-            "Decorative Concrete Floors",
-            "Polished Concrete Finishes",
-            "Industrial Floor Coatings",
-            "Floor Repairs & Maintenance"
-          ]
-        }
-      ],
-      benefits: [
-        "Water-resistant & durable materials",
-        "Professional installation techniques",
-        "Wide range of designs & patterns",
-        "Easy maintenance solutions",
-        "Cost-effective flooring options",
-        "Expert surface preparation"
-      ]
-    },
-    {
-      title: "Curtain, Window Blind & Lightning",
-      description: "Complete window treatment and lighting solutions to enhance comfort and ambiance in your space",
-      icon: "💡",
-      mainIcon: Blinds,
-      image: windowBlindImg,
-      services: [
-        {
-          name: "Window Treatments",
-          items: [
-            "Custom Curtains & Drapes",
-            "Vertical & Horizontal Blinds",
-            "Roman & Roller Blinds",
-            "Motorized Window Blinds",
-            "Outdoor Awnings & Shades",
-            "Commercial Window Solutions"
-          ]
-        },
-        {
-          name: "Lighting Solutions",
-          items: [
-            "LED Lighting Installation",
-            "Decorative Light Fixtures",
-            "Recessed & Track Lighting",
-            "Chandelier Installation",
-            "Smart Lighting Systems",
-            "Emergency & Security Lighting"
-          ]
-        }
-      ],
-      benefits: [
-        "Energy-efficient lighting solutions",
-        "Custom window measurements",
-        "Professional installation service",
-        "Remote control & automation options",
-        "UV protection & privacy control",
-        "Maintenance & repair services"
-      ]
-    }
-  ]
-
-  const workProcess = [
-    {
-      step: 1,
-      title: "Site Consultation",
-      description: "Free consultation to assess your space, understand requirements, and provide expert recommendations",
-      icon: Users,
-      details: ["Space assessment", "Requirement analysis", "Budget discussion", "Timeline planning"]
-    },
-    {
-      step: 2,
-      title: "Design & Planning",
-      description: "Detailed planning with material selection, color schemes, and comprehensive project timeline",
-      icon: Eye,
-      details: ["Material selection", "Color consultation", "Design visualization", "Project scheduling"]
-    },
-    {
-      step: 3,
-      title: "Professional Execution",
-      description: "Expert installation and execution by our skilled craftsmen using premium materials",
-      icon: Wrench,
-      details: ["Quality materials", "Skilled workmanship", "Progress monitoring", "Quality control"]
-    },
-    {
-      step: 4,
-      title: "Final Inspection",
-      description: "Thorough quality check and client walkthrough to ensure complete satisfaction",
-      icon: CheckCircle,
-      details: ["Quality inspection", "Client walkthrough", "Touch-up services", "Completion certificate"]
-    }
-  ]
-
-  const whyChooseUs = [
-    {
-      title: "Expert Craftsmanship",
-      description: "Skilled professionals with years of experience in interior finishing",
-      icon: "👨‍🔧"
-    },
-    {
-      title: "Quality Materials",
-      description: "We use only premium brands and high-quality materials for lasting results",
-      icon: "⭐"
-    },
-    {
-      title: "Timely Completion",
-      description: "Projects completed on schedule with minimal disruption to your daily routine",
-      icon: "⏰"
-    },
-    {
-      title: "Competitive Pricing",
-      description: "Fair and transparent pricing with detailed quotations and no hidden costs",
-      icon: "💰"
-    },
-    {
-      title: "After-Sales Support",
-      description: "Comprehensive warranty and ongoing maintenance support for all our work",
-      icon: "🛠️"
-    },
-    {
-      title: "Clean Work Environment",
-      description: "Dust-free and organized work practices to maintain cleanliness during projects",
-      icon: "✨"
-    }
-  ]
-
-
-
   return (
-    <div className="min-h-screen bg-white interiors-page">
+    <div className="min-h-screen bg-white">
       <SEO
         title="Interior Designer in Benin City | Interiors & Finishing | Ceetech Crafts"
         description="Interior design and finishing services in Benin City — POP work, painting, tiling, window treatments, and complete interior projects for homes and businesses."
@@ -305,79 +254,12 @@ const Interiors = () => {
         ogType="website"
         schema={interiorsSeoSchema}
       />
-      <style>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        @keyframes slideInLeft {
-          from {
-            opacity: 0;
-            transform: translateX(-30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-        
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-        
-        @keyframes bounce-gentle {
-          0%, 20%, 50%, 80%, 100% {
-            transform: translateY(0);
-          }
-          40% {
-            transform: translateY(-5px);
-          }
-          60% {
-            transform: translateY(-3px);
-          }
-        }
-        
-        @keyframes pulse-gentle {
-          0%, 100% {
-            transform: scale(1);
-          }
-          50% {
-            transform: scale(1.05);
-          }
-        }
-        
-        .animate-fade-in {
-          animation: fade-in 0.8s ease-out;
-        }
-        
-        .animate-bounce-gentle {
-          animation: bounce-gentle 2s infinite;
-        }
-        
-        .animate-pulse-gentle {
-          animation: pulse-gentle 2s infinite;
-        }
-      `}</style>
       <Header />
-      
-      {/* Hero Section */}
-      <section 
-        className="pt-32 pb-16 relative min-h-[65vh] flex items-center overflow-hidden"
-      >
+
+      {/* Hero */}
+      <section className="on-dark relative flex min-h-[65vh] items-center overflow-hidden pt-32 pb-16">
         <OptimizedPicture
-          alt="Interior design hero background"
+          alt=""
           avifSrcSet={interiorBgAvif}
           webpSrcSet={interiorBgWebp}
           fallbackSrcSet={interiorBgJpgSrcSet}
@@ -389,352 +271,203 @@ const Interiors = () => {
           fetchPriority="high"
         />
         <div className="absolute inset-0 bg-black/50"></div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="flex justify-center mb-4">
-              <img 
-                src={logoIconGold} 
-                alt="Ceetech Crafts Logo" 
-                className="h-12 w-auto"
-              />
-            </div>
-            <h1 className="text-4xl md:text-6xl font-display text-white mb-6 leading-tight drop-shadow-lg">
-              Professional <span className="text-ivory-gold italic">Interior Solutions</span>
+        <div className="container relative z-10 mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <h1 className="mb-6 font-display text-4xl leading-tight text-white drop-shadow-lg md:text-6xl">
+              Professional <span className="text-ivory-gold">Interior Solutions</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/90 leading-relaxed mb-8 max-w-3xl mx-auto drop-shadow-md">
+            <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-white/90 drop-shadow-md md:text-xl">
               Complete interior solutions from painting and tiling to lighting and window treatments.
             </p>
-            <div className="flex justify-center">
-              <a 
-                href="https://wa.me/2348138461999?text=Hello%20Ceetech%20Crafts%2C%20I%27d%20like%20a%20free%20consultation%20for%20interior%20design%20services"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-ivory-gold text-charcoal px-8 py-3 rounded-lg text-lg font-semibold hover:scale-105 transition-transform duration-200 shadow-lg inline-flex items-center space-x-2"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.567-.01-.197 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.785"/>
-                </svg>
-                <span>Free Consultation</span>
-              </a>
-            </div>
+            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+              <WhatsAppIcon className="h-5 w-5" />
+              Book a free consultation
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Service Categories Overview */}
-      <section className="py-16 bg-white">
+      {/* Services index */}
+      <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-6">
-              Our Interior Services
-            </h2>
-            <p className="text-lg text-charcoal/70 max-w-3xl mx-auto">
-              We specialize in three core areas of interior finishing, each designed to enhance the beauty, functionality, and comfort of your spaces.
-            </p>
-          </div>
-          
-          <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {interiorCategories.map((category, index) => (
-              <div 
-                key={index} 
-                className="text-center group hover:transform hover:scale-105 transition-all duration-300 cursor-pointer p-6 rounded-xl hover:bg-ivory-gold/20"
-              >
-                <div className="bg-ivory-gold w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-charcoal group-hover:scale-110 transition-all duration-300">
-                  <category.mainIcon className="w-10 h-10 text-charcoal group-hover:text-ivory-gold transition-colors duration-300" />
-                </div>
-                <h3 className="text-2xl font-display text-charcoal mb-4 group-hover:text-charcoal transition-colors duration-300">{category.title}</h3>
-                <p className="text-charcoal/70 mb-6 group-hover:text-charcoal transition-colors duration-300">{category.description}</p>
-                <button 
-                  onClick={() => {
-                    const sectionId = category.title.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/--+/g, '-').replace(/^-|-$/g, '');
-                    const element = document.getElementById(sectionId);
-                    if (element) {
-                      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                  }}
-                  className="text-charcoal hover:scale-105 transition-transform duration-200 font-medium flex items-center mx-auto cursor-pointer"
-                >
-                  Learn More <ArrowRight className="ml-2 w-4 h-4" />
-                </button>
-              </div>
-            ))}
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-5">
+              <h2 className="mb-6 font-display text-3xl leading-tight text-charcoal md:text-5xl">Our Interior Services</h2>
+              <p className="text-lg leading-relaxed text-charcoal/75">
+                We specialize in three core areas of interior finishing, each designed to enhance the beauty, functionality, and comfort of your spaces.
+              </p>
+            </div>
+
+            <ul className="border-b border-charcoal/15 lg:col-span-7">
+              {interiorCategories.map((category) => (
+                <li key={category.id}>
+                  <a
+                    href={`#${category.id}`}
+                    className="group flex items-center justify-between gap-6 border-t border-charcoal/15 px-2 py-6 transition-colors duration-200 hover:bg-light-cream md:px-4"
+                  >
+                    <span>
+                      <span className="block font-display text-2xl text-charcoal md:text-3xl">{category.title}</span>
+                      <span className="mt-1 block text-charcoal/70">{category.summary}</span>
+                    </span>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-charcoal/25 text-charcoal transition-colors duration-200 group-hover:border-ivory-gold group-hover:bg-ivory-gold">
+                      <ArrowDown className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Detailed Service Sections */}
-      {interiorCategories.map((category, categoryIndex) => {
-        // Creative background progression
-        const getBackgroundClass = (index) => {
-          const backgrounds = [
-            'bg-charcoal', // 0: Dramatic dark start
-            'bg-gradient-to-br from-soft-gold to-ivory-gold', // 1: Warm gradient
-            'bg-white', // 2: Clean minimal
-            'bg-gradient-to-r from-charcoal via-charcoal/95 to-charcoal', // 3: Subtle dark gradient
-            'bg-soft-gold', // 4: Luxurious gold
-            'bg-gradient-to-bl from-white to-soft-gold/30', // 5: Light to gold gradient
-          ];
-          return backgrounds[index % backgrounds.length];
-        };
-
-        const bgClass = getBackgroundClass(categoryIndex);
-        
-        return (
-        <section 
-          key={categoryIndex} 
-          id={category.title.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/--+/g, '-').replace(/^-|-$/g, '')}
-          className={`py-16 ${bgClass} relative overflow-hidden`}
+      {/* Service chapters */}
+      {interiorCategories.map((category, index) => (
+        <section
+          key={category.id}
+          id={category.id}
+          className={`scroll-mt-20 py-16 md:py-24 ${index % 2 === 0 ? 'bg-light-cream' : 'bg-white'}`}
         >
-          {/* Creative Background Patterns */}
-          {bgClass.includes('bg-charcoal') && (
-            <div className="absolute inset-0 opacity-10">
-              <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-ivory-gold/5 via-transparent to-transparent"></div>
-              <div className="absolute top-20 right-20 w-32 h-32 border border-ivory-gold/20 rounded-full"></div>
-              <div className="absolute bottom-20 left-20 w-24 h-24 border border-ivory-gold/10 rounded-full"></div>
-            </div>
-          )}
-          {bgClass.includes('bg-soft-gold') && (
-            <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-charcoal/5 via-transparent to-transparent"></div>
-              <div className="absolute top-10 left-10 w-16 h-16 bg-charcoal/10 rounded-full blur-sm"></div>
-              <div className="absolute bottom-10 right-10 w-20 h-20 bg-charcoal/5 rounded-full blur-sm"></div>
-            </div>
-          )}
-          
-          <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-7xl mx-auto">
-              {/* Hero Image Section */}
-              <div className="mb-12">
-                <div className="relative h-64 md:h-96 lg:h-[28rem] rounded-xl overflow-hidden mb-8 group cursor-pointer">
-                  <OptimizedPicture
-                    alt={`${category.title} services`}
-                    avifSrcSet={category.image.avifSrcSet}
-                    webpSrcSet={category.image.webpSrcSet}
-                    fallbackSrcSet={category.image.fallbackSrcSet}
-                    fallbackSrc={category.image.fallbackSrc}
-                    sizes={INTERIOR_CATEGORY_IMAGE_SIZES}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    onError={(e) => {
-                      console.error(`Failed to load image for ${category.title}:`, category.image);
-                      e.target.style.backgroundColor = 'hsl(var(--light-cream))';
-                    }}
-                    onLoad={() => console.log(`Successfully loaded image for ${category.title}`)}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent group-hover:from-black/50 group-hover:via-black/20 transition-all duration-500"></div>
-                  <div className="absolute bottom-6 left-6 text-white transform transition-all duration-500 group-hover:translate-y-[-8px]">
-                    <div className="text-4xl mb-2 animate-bounce-gentle">{category.icon}</div>
-                    <h2 className="text-2xl md:text-3xl font-display font-bold mb-2 group-hover:text-ivory-gold transition-colors duration-300">
-                      {category.title}
-                    </h2>
-                  </div>
-                </div>
-                <div className="text-center">
-                  <p className={`text-lg max-w-3xl mx-auto ${
-                    bgClass.includes('bg-charcoal') || bgClass.includes('from-charcoal') 
-                      ? 'text-gray-300' 
-                      : bgClass.includes('bg-gradient-to-br') || bgClass.includes('bg-soft-gold')
-                      ? 'text-charcoal/80'
-                      : 'text-charcoal/70'
-                  }`}>
-                    {category.description}
-                  </p>
-                </div>
+          <div className="container mx-auto px-4">
+            <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-2 lg:gap-16">
+              <div className={`overflow-hidden rounded-2xl lg:sticky lg:top-28 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <OptimizedPicture
+                  alt={category.alt}
+                  avifSrcSet={category.image.avifSrcSet}
+                  webpSrcSet={category.image.webpSrcSet}
+                  fallbackSrcSet={category.image.fallbackSrcSet}
+                  fallbackSrc={category.image.fallbackSrc}
+                  sizes={CHAPTER_IMAGE_SIZES}
+                  pictureClassName="block"
+                  className="aspect-[4/3] h-full w-full object-cover lg:aspect-square"
+                />
               </div>
-              
-              <div className="grid lg:grid-cols-3 gap-12">
-                {/* Services */}
-                <div className="lg:col-span-2">
-                  <div className="space-y-8">
-                    {category.services.map((service, serviceIndex) => (
-                      <div 
-                        key={serviceIndex} 
-                        className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl hover:transform hover:scale-105 transition-all duration-300 border border-transparent hover:border-charcoal/20 group"
-                        style={{
-                          animationDelay: `${serviceIndex * 0.2}s`,
-                          animation: 'slideInLeft 0.6s ease-out forwards'
-                        }}
-                      >
-                        <h3 className="text-xl font-display text-charcoal mb-4 group-hover:text-charcoal transition-colors duration-300">{service.name}</h3>
-                        <div className="grid sm:grid-cols-2 gap-3">
-                          {service.items.map((item, itemIndex) => (
-                            <div 
-                              key={itemIndex} 
-                              className="flex items-start hover:bg-ivory-gold/30 rounded p-2 transition-all duration-200 hover:transform hover:translate-x-2"
-                            >
-                              <CheckCircle className="w-4 h-4 text-charcoal mr-2 mt-1 flex-shrink-0 hover:scale-110 transition-transform duration-200" />
-                              <span className="text-charcoal/80 text-base hover:text-charcoal transition-colors duration-200">{item}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                
-                {/* Benefits */}
-                <div>
-                  <div className="bg-ivory-gold rounded-lg p-6 border border-ivory-gold/20">
-                    <h3 className="text-xl font-display text-charcoal mb-6">Why Choose Our Services?</h3>
-                    <div className="space-y-4">
-                      {category.benefits.map((benefit, benefitIndex) => (
-                        <div key={benefitIndex} className="flex items-start">
-                          <Sparkles className="w-4 h-4 text-charcoal mr-2 mt-1 flex-shrink-0" />
-                          <span className="text-charcoal/80 text-base">{benefit}</span>
-                        </div>
-                      ))}
+
+              <div>
+                <h2 className="mb-5 font-display text-3xl leading-tight text-charcoal md:text-5xl">{category.title}</h2>
+                <p className="mb-10 text-lg leading-relaxed text-charcoal/75">{category.description}</p>
+
+                <div className="space-y-10">
+                  {category.services.map((service) => (
+                    <div key={service.name}>
+                      <h3 className="mb-3 font-display text-xl text-charcoal md:text-2xl">{service.name}</h3>
+                      <ul className="grid grid-cols-2 gap-x-4 sm:gap-x-8">
+                        {service.items.map((item) => (
+                          <li key={item} className="border-t border-charcoal/15 py-2.5 text-[15px] leading-snug text-charcoal/85 sm:text-base">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
+                  ))}
+                </div>
+
+                <div className="mt-10 rounded-xl bg-ivory-gold/40 p-6">
+                  <h3 className="mb-4 font-display text-xl text-charcoal">What you can expect</h3>
+                  <ul className="space-y-3">
+                    {category.benefits.map((benefit) => (
+                      <li key={benefit} className="flex items-start gap-3 text-charcoal/85">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-charcoal text-ivory-gold">
+                          <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                        </span>
+                        {benefit}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
           </div>
         </section>
-        );
-      })}
+      ))}
 
-      {/* Work Process Section */}
-      <section className="py-16 bg-charcoal">
+      {/* Process */}
+      <section className="on-dark bg-charcoal py-20">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <div className="flex justify-center mb-4">
-              <img 
-                src={logoIconWhite} 
-                alt="Ceetech Crafts Logo" 
-                className="h-10 w-auto"
-              />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-display text-white mb-6">
-              Our Work Process
-            </h2>
-            <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-              From initial consultation to final inspection, we ensure a seamless experience with our proven 4-step process.
+          <div className="mx-auto mb-14 max-w-3xl text-center">
+            <h2 className="mb-6 font-display text-3xl text-white md:text-4xl">Our Work Process</h2>
+            <p className="text-lg text-white/80">
+              From the first site visit to the final walkthrough, four steps keep your project clear and on schedule.
             </p>
           </div>
-          
-          <div className="max-w-6xl mx-auto">
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {workProcess.map((process, index) => (
-                <div 
-                  key={index} 
-                  className="text-center group hover:transform hover:scale-105 transition-all duration-300"
-                  style={{
-                    animationDelay: `${index * 0.15}s`,
-                    animation: 'fadeInUp 0.6s ease-out forwards'
-                  }}
+
+          <ol className="mx-auto grid max-w-6xl gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {workProcess.map((step, index) => (
+              <li key={step.title} className="relative flex gap-5 sm:block">
+                <span
+                  aria-hidden="true"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ivory-gold font-display text-xl text-jet-black"
                 >
-                  <div className="relative mb-6">
-                    <div className="bg-ivory-gold text-charcoal w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold group-hover:bg-white group-hover:scale-110 transition-all duration-300 animate-pulse-gentle">
-                      {process.step}
-                    </div>
-                    <div className="bg-ivory-gold p-4 rounded-lg shadow-md mb-4 group-hover:shadow-xl group-hover:bg-white transition-all duration-300 border border-ivory-gold/20">
-                      <process.icon className="w-8 h-8 text-charcoal mx-auto group-hover:text-charcoal group-hover:scale-110 transition-all duration-300" />
-                    </div>
-                    {index < workProcess.length - 1 && (
-                      <div className="hidden lg:block absolute top-8 left-full w-full h-0.5 bg-ivory-gold/30 transform -translate-y-1/2"></div>
-                    )}
-                  </div>
-                  <h3 className="text-lg font-display text-white mb-3 group-hover:text-ivory-gold transition-colors duration-300">{process.title}</h3>
-                  <p className="text-base text-gray-300 mb-4 group-hover:text-white transition-colors duration-300">{process.description}</p>
-                  <div className="space-y-1">
-                    {process.details.map((detail, detailIndex) => (
-                      <div key={detailIndex} className="text-sm text-gray-400">
-                        • {detail}
-                      </div>
-                    ))}
-                  </div>
+                  {index + 1}
+                </span>
+                {index < workProcess.length - 1 && (
+                  <span aria-hidden="true" className="absolute top-6 -right-6 left-16 hidden h-px bg-white/25 lg:block"></span>
+                )}
+                <div>
+                  <h3 className="mt-2.5 mb-2 font-display text-xl text-white sm:mt-5">
+                    <span className="sr-only">Step {index + 1}: </span>
+                    {step.title}
+                  </h3>
+                  <p className="leading-relaxed text-white/75">{step.description}</p>
                 </div>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-16 bg-white">
+      {/* Why choose us */}
+      <section className="bg-white py-16 md:py-20">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-6">
-              Why Choose Ceetech Interiors?
-            </h2>
-            <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <h2 className="mb-6 font-display text-3xl text-charcoal md:text-4xl">Why Choose Ceetech Interiors?</h2>
+            <p className="text-lg text-charcoal/70">
               We combine expertise, quality materials, and professional service to deliver exceptional interior solutions.
             </p>
           </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {whyChooseUs.map((feature, index) => (
-              <div key={index} className="text-center bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100">
-                <div className="text-4xl mb-4">{feature.icon}</div>
-                <h3 className="text-lg font-display text-charcoal mb-3">{feature.title}</h3>
-                <p className="text-base text-charcoal/70">{feature.description}</p>
+
+          <dl className="mx-auto grid max-w-6xl gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            {whyChooseUs.map((feature) => (
+              <div key={feature.title} className="border-t border-charcoal/20 pt-5">
+                <dt className="mb-2 font-display text-xl text-charcoal">{feature.title}</dt>
+                <dd className="text-charcoal/70">{feature.description}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-
-
-      {/* CTA Section */}
-      <section className="py-16 bg-charcoal">
+      {/* FAQ */}
+      <section className="bg-light-cream py-16">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="flex justify-center mb-4">
-              <img 
-                src={logoIconGold} 
-                alt="Ceetech Crafts Logo" 
-                className="h-10 w-auto"
-              />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-display text-ivory-gold mb-6">
-              Ready to Transform Your Interior?
-            </h2>
-            <p className="text-xl text-white/90 mb-8">
-              Get professional interior solutions that combine quality craftsmanship with modern aesthetics. Contact us today for a free consultation and detailed quote.
+          <h2 className="mb-10 text-center font-display text-3xl text-charcoal md:text-4xl">Common Questions</h2>
+          <FAQAccordion items={faqs} defaultIndex={-1} />
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <section className="on-dark bg-charcoal py-16">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="mb-6 font-display text-3xl text-ivory-gold md:text-4xl">Ready to Transform Your Interior?</h2>
+            <p className="mx-auto mb-8 max-w-2xl text-xl text-white/90">
+              Book a free site visit. We&apos;ll assess your space and send a detailed quote, with transparent pricing and no hidden costs.
             </p>
-            <div className="grid sm:grid-cols-3 gap-6 mb-8">
-              <div className="text-center">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <span className="text-2xl">📞</span>
-                </div>
-                <h3 className="text-lg font-semibold mb-2">Free Site Visit</h3>
-                <p className="text-light-cream/80 text-base">Complimentary consultation and assessment</p>
-              </div>
-              <div className="text-center">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <span className="text-2xl">📊</span>
-                </div>
-                <h3 className="text-lg font-semibold mb-2">Detailed Quote</h3>
-                <p className="text-light-cream/80 text-base">Transparent pricing with no hidden costs</p>
-              </div>
-              <div className="text-center">
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <span className="text-2xl">🎯</span>
-                </div>
-                <h3 className="text-lg font-semibold mb-2">Quality Guarantee</h3>
-                <p className="text-light-cream/80 text-base">Premium materials with warranty coverage</p>
-              </div>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="https://wa.me/2348138461999?text=Hello%20Ceetech%20Crafts%2C%20I%27d%20like%20to%20schedule%20a%20free%20consultation%20for%20interior%20design%20services"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-green-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:scale-105 transition-transform duration-200 flex items-center justify-center space-x-2"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.567-.01-.197 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.785"/>
-                </svg>
-                <span>Schedule Free Consultation</span>
+            <div className="flex flex-col justify-center gap-4 sm:flex-row">
+              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+                <WhatsAppIcon className="h-5 w-5" />
+                Chat on WhatsApp
               </a>
-              <a 
+              <a
                 href="tel:+2348138461999"
-                className="border-2 border-ivory-gold text-ivory-gold px-8 py-3 rounded-lg text-lg font-semibold hover:scale-105 transition-transform duration-200 flex items-center justify-center space-x-2"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black"
               >
-                <Phone className="w-5 h-5" />
-                <span>Call Now</span>
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                Call Now
               </a>
             </div>
+            <p className="mt-6 text-white/75">
+              Prefer to write? <Link to="/contact" className="font-medium text-ivory-gold underline underline-offset-4 hover:text-warm-gold">Send us a message</Link>.
+            </p>
           </div>
         </div>
       </section>
