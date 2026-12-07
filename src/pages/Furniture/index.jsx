@@ -290,7 +290,7 @@ const deliveryProcess = [
 ]
 
 const whyChooseUs = [
-  { title: '15+ Years Experience', description: 'Over a decade of creating beautiful furniture for homes and businesses.' },
+  { title: 'Building Since 2019', description: 'Designing and making furniture for homes and businesses in Benin City since 2019.' },
   { title: '3D Visualization', description: "See your furniture before it's built with our 3D design process." },
   { title: 'Quality Materials', description: 'We use premium hardwoods, metals, and hardware for lasting durability.' },
   { title: 'Custom Solutions', description: 'Every piece can be customized to fit your space and style.' },
