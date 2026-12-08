@@ -6,6 +6,8 @@ import { socialLinks } from './SocialLinks'
 // It appears only once the hero has scrolled fully out of view, because every hero already
 // carries its own WhatsApp button.
 // The focus ring is black inside gold, so it reads on both light and dark sections.
+// It stays mounted and eases in and out: rising 8px and growing from 90% over 200ms, leaving
+// faster over 150ms. While hidden it is `invisible`, so it can't be tapped or tabbed to.
 const whatsapp = socialLinks.find((s) => s.name === 'WhatsApp')
 
 const FloatingSocialBar = () => {
@@ -28,8 +30,6 @@ const FloatingSocialBar = () => {
     }
   }, [pathname])
 
-  if (!heroGone) return null
-
   return (
     <a
       href={whatsapp.href}
@@ -37,7 +37,11 @@ const FloatingSocialBar = () => {
       rel="noopener noreferrer"
       aria-label={whatsapp.label}
       title={whatsapp.label}
-      className="fixed bottom-4 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-ivory-gold text-jet-black shadow-[0_10px_28px_-8px_rgb(7_7_7/0.45)] transition-colors duration-200 hover:bg-warm-gold focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_hsl(var(--jet-black)),0_0_0_6px_hsl(var(--ivory-gold))] lg:bottom-6 lg:right-6"
+      aria-hidden={!heroGone}
+      tabIndex={heroGone ? undefined : -1}
+      className={`fixed bottom-4 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-ivory-gold text-jet-black shadow-[0_10px_28px_-8px_rgb(7_7_7/0.45)] transition-[opacity,transform,visibility,background-color] ease-out-strong active:scale-[0.97] ${
+        heroGone ? 'visible translate-y-0 scale-100 opacity-100 duration-200' : 'invisible translate-y-2 scale-90 opacity-0 duration-150'
+      } hover:bg-warm-gold focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_hsl(var(--jet-black)),0_0_0_6px_hsl(var(--ivory-gold))] lg:bottom-6 lg:right-6`}
     >
       <whatsapp.Icon className="h-7 w-7" />
     </a>

@@ -140,5 +140,10 @@ export default {
 			}
 		}
 	},
+	// Hover styles only on devices with a real hover (mouse, trackpad). On touch screens a tap
+	// would otherwise leave the hover look stuck on the tapped item.
+	future: {
+		hoverOnlyWhenSupported: true
+	},
 	plugins: [require("tailwindcss-animate")],
 }

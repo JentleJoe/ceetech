@@ -43,7 +43,7 @@ const NotFound = () => {
 
           <Link
             to="/"
-            className="mt-10 inline-flex items-center gap-2 rounded-lg bg-ivory-gold px-6 py-3 text-base font-medium text-jet-black transition-colors duration-200 hover:bg-warm-gold"
+            className="mt-10 inline-flex items-center gap-2 rounded-lg bg-ivory-gold px-6 py-3 text-base font-medium text-jet-black press hover:bg-warm-gold"
           >
             Back to home
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

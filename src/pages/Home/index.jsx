@@ -157,7 +157,7 @@ const WHATSAPP_HREF =
 const WhatsAppIcon = socialLinks.find((s) => s.name === 'WhatsApp').Icon
 
 const primaryButton =
-  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black transition-colors duration-200 hover:bg-warm-gold'
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black press hover:bg-warm-gold'
 
 const Index = () => {
   return (
@@ -180,7 +180,7 @@ const Index = () => {
                 <li key={service.to}>
                   <Link
                     to={service.to}
-                    className="group flex items-center gap-5 border-t border-charcoal/15 px-2 py-6 transition-colors duration-200 hover:bg-light-cream md:gap-8 md:px-4"
+                    className="group flex items-center gap-5 border-t border-charcoal/15 px-2 py-6 transition-colors duration-200 hover:bg-light-cream active:bg-light-cream md:gap-8 md:px-4"
                   >
                     <OptimizedPicture
                       alt=""
@@ -289,7 +289,7 @@ const Index = () => {
               </a>
               <a
                 href="tel:+2348138461999"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold press hover:bg-ivory-gold hover:text-jet-black"
               >
                 <Phone className="h-5 w-5" aria-hidden="true" />
                 Call +234 813 846 1999

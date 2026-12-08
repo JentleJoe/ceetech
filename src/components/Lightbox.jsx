@@ -12,8 +12,13 @@ const Lightbox = ({ photos, className = '', tileClassName = '', imageClassName =
   const dialogRef = useRef(null)
   const [index, setIndex] = useState(-1)
   const touchX = useRef(null)
+  // The last photo shown stays rendered after closing, so the viewer can fade out with it
+  // instead of emptying first. Nothing renders until the first open, so no full-size photo
+  // loads before it is asked for.
+  const shownIndex = useRef(-1)
   const isOpen = index >= 0
-  const photo = isOpen ? photos[index] : null
+  if (isOpen) shownIndex.current = index
+  const photo = shownIndex.current >= 0 ? photos[shownIndex.current] : null
 
   const close = useCallback(() => dialogRef.current?.close(), [])
   const step = useCallback((by) => setIndex((i) => (i + by + photos.length) % photos.length), [photos.length])
@@ -50,7 +55,7 @@ const Lightbox = ({ photos, className = '', tileClassName = '', imageClassName =
   }
 
   const iconButton =
-    'flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black'
+    'flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white press hover:bg-ivory-gold hover:text-jet-black'
 
   return (
     <>
@@ -84,17 +89,17 @@ const Lightbox = ({ photos, className = '', tileClassName = '', imageClassName =
         onKeyDown={onKeyDown}
         onClick={(e) => e.target === e.currentTarget && close()}
         aria-label="Photo viewer"
-        className="on-dark m-0 h-full max-h-none w-full max-w-none bg-jet-black/95 p-0 text-white backdrop:bg-jet-black/80"
+        className="lightbox-dialog on-dark m-0 h-full max-h-none w-full max-w-none bg-jet-black/95 p-0 text-white"
       >
         {photo && (
           <div
-            className="flex h-full flex-col"
+            className="lightbox-stage flex h-full flex-col"
             onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
             onTouchEnd={onTouchEnd}
           >
             <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-6">
               <p className="text-sm text-white/80" aria-live="polite">
-                {index + 1} of {photos.length}
+                {shownIndex.current + 1} of {photos.length}
               </p>
               <button type="button" onClick={close} className={iconButton} aria-label="Close photo viewer" autoFocus>
                 <X className="h-6 w-6" aria-hidden="true" />

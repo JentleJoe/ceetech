@@ -257,7 +257,7 @@ const programHref = (title) =>
 const WhatsAppIcon = socialLinks.find((s) => s.name === 'WhatsApp').Icon
 
 const primaryButton =
-  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black transition-colors duration-200 hover:bg-warm-gold'
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black press hover:bg-warm-gold'
 
 const Academy = () => {
   return (
@@ -451,7 +451,7 @@ const Academy = () => {
               </a>
               <a
                 href="tel:+2348138461999"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold press hover:bg-ivory-gold hover:text-jet-black"
               >
                 <Phone className="h-5 w-5" aria-hidden="true" />
                 Call Now

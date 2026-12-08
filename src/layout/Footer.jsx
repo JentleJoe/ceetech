@@ -98,7 +98,7 @@ const Footer = () => {
             <h3 className="mt-8 mb-3 text-sm font-medium text-white">Follow Us</h3>
             <SocialLinks
               className="flex gap-2"
-              linkClassName="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-white transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black"
+              linkClassName="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-white press hover:bg-ivory-gold hover:text-jet-black"
               iconClassName="h-[18px] w-[18px]"
             />
           </div>

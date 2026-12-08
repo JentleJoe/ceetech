@@ -226,14 +226,19 @@ div[role="region"][aria-label*="Notifications"] ol {
   }
 }
 
-/* Respect the reduced-motion setting: keep end states, drop the movement. */
+/* Respect the reduced-motion setting: drop the movement, keep the gentle feedback.
+   Keyframe animations finish at once. Transitions keep only fades and colour changes, so
+   anything that slides, scales or resizes snaps to its end state, while hovers and fades
+   (header bar, menu, photo viewer, WhatsApp button) still ease in and out. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  ::backdrop {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      opacity, visibility, box-shadow, overlay, display !important;
     scroll-behavior: auto !important;
   }
 }
@@ -305,6 +310,80 @@ div[role="region"][aria-label*="Notifications"] ol {
   .cv-auto {
     content-visibility: auto;
     contain-intrinsic-size: 900px;
+  }
+
+  /* Press feedback for buttons and calls to action: a slight shrink while held, so a tap
+     registers at once. Colour changes keep their gentle 200ms; the shrink uses a quick
+     strong ease-out so it lands immediately and springs back just as fast. */
+  .press {
+    transition:
+      color 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      text-decoration-color 200ms ease,
+      fill 200ms ease,
+      stroke 200ms ease,
+      transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .press:active {
+    @apply scale-[0.97];
+  }
+}
+
+/* Photo viewer (<dialog>): fades in while the photo settles from 96% to full size, then
+   closes a little faster than it opened. @starting-style gives the opening frame; the
+   allow-discrete display/overlay transitions keep the dialog painted while it fades out.
+   Browsers without these features simply open and close instantly, as before. */
+@layer components {
+  .lightbox-dialog {
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    transition-behavior: allow-discrete;
+  }
+
+  .lightbox-dialog[open] {
+    opacity: 1;
+    transition-duration: 220ms;
+  }
+
+  .lightbox-dialog .lightbox-stage {
+    transform: scale(0.96);
+    transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .lightbox-dialog[open] .lightbox-stage {
+    transform: none;
+    transition-duration: 220ms;
+  }
+
+  .lightbox-dialog::backdrop {
+    background-color: hsl(var(--jet-black) / 0);
+    transition-property: background-color, overlay, display;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    transition-behavior: allow-discrete;
+  }
+
+  .lightbox-dialog[open]::backdrop {
+    background-color: hsl(var(--jet-black) / 0.8);
+    transition-duration: 220ms;
+  }
+
+  @starting-style {
+    .lightbox-dialog[open] {
+      opacity: 0;
+    }
+
+    .lightbox-dialog[open] .lightbox-stage {
+      transform: scale(0.96);
+    }
+
+    .lightbox-dialog[open]::backdrop {
+      background-color: hsl(var(--jet-black) / 0);
+    }
   }
 }
 

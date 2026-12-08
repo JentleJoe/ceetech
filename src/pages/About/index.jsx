@@ -91,7 +91,7 @@ const WhatsAppIcon = socialLinks.find((s) => s.name === 'WhatsApp').Icon
 const followLinks = socialLinks.filter((s) => s.name !== 'WhatsApp')
 
 const primaryButton =
-  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black transition-colors duration-200 hover:bg-warm-gold'
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black press hover:bg-warm-gold'
 
 const About = () => {
   return (
@@ -202,7 +202,7 @@ const About = () => {
                 <li key={service.title}>
                   <Link
                     to={service.to}
-                    className="group flex items-center justify-between gap-6 border-t border-charcoal/15 px-2 py-6 transition-colors duration-200 hover:bg-light-cream md:px-4"
+                    className="group flex items-center justify-between gap-6 border-t border-charcoal/15 px-2 py-6 transition-colors duration-200 hover:bg-light-cream active:bg-light-cream md:px-4"
                   >
                     <span>
                       <span className="block font-display text-2xl text-charcoal md:text-3xl">{service.title}</span>
@@ -251,7 +251,7 @@ const About = () => {
               </a>
               <a
                 href="tel:+2348138461999"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold press hover:bg-ivory-gold hover:text-jet-black"
               >
                 <Phone className="h-5 w-5" aria-hidden="true" />
                 Call +234 813 846 1999

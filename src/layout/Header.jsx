@@ -164,14 +164,14 @@ const Header = () => {
           <div className="flex items-center">
             <Link
               to="/contact"
-              className="hidden lg:block rounded-lg bg-ivory-gold px-6 py-2.5 text-sm font-medium text-jet-black transition-colors duration-200 hover:bg-warm-gold"
+              className="hidden lg:block rounded-lg bg-ivory-gold px-6 py-2.5 text-sm font-medium text-jet-black press hover:bg-warm-gold"
             >
               Contact Us
             </Link>
 
             <button
               type="button"
-              className="lg:hidden -mr-2.5 p-2.5 text-white transition-transform duration-150 ease-out active:scale-95"
+              className="lg:hidden -mr-2.5 p-2.5 text-white press"
               onClick={() => setIsMenuOpen((open) => !open)}
               aria-label={menuLabel}
               aria-expanded={isMenuOpen}
@@ -228,7 +228,7 @@ const Header = () => {
 
               <Link
                 to="/contact"
-                className="mt-3 block rounded-lg bg-ivory-gold px-4 py-3 text-center text-base font-medium text-jet-black transition-colors duration-200 hover:bg-warm-gold"
+                className="mt-3 block rounded-lg bg-ivory-gold px-4 py-3 text-center text-base font-medium text-jet-black press hover:bg-warm-gold"
               >
                 Contact Us
               </Link>
@@ -237,7 +237,7 @@ const Header = () => {
                 <p className="mb-3 text-sm text-white/70">Follow us</p>
                 <SocialLinks
                   className="flex gap-3"
-                  linkClassName="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-white transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black"
+                  linkClassName="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-white press hover:bg-ivory-gold hover:text-jet-black"
                   iconClassName="h-5 w-5"
                 />
               </div>

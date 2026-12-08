@@ -129,9 +129,9 @@ const WhatsAppIcon = socialLinks.find((s) => s.name === 'WhatsApp').Icon
 const followLinks = socialLinks.filter((s) => s.name !== 'WhatsApp')
 
 const primaryButton =
-  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black transition-colors duration-200 hover:bg-warm-gold'
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black press hover:bg-warm-gold'
 const rowButton =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-charcoal/25 px-4 text-sm font-medium text-charcoal transition-colors duration-200 hover:border-charcoal hover:bg-light-cream'
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-charcoal/25 px-4 text-sm font-medium text-charcoal press hover:border-charcoal hover:bg-light-cream'
 
 // Clipboard API first; the textarea fallback covers older browsers and non-secure origins.
 const writeClipboard = async (text) => {
@@ -227,7 +227,7 @@ const Contact = () => {
                 </a>
                 <a
                   href={`tel:${primaryPhone.e164}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold press hover:bg-ivory-gold hover:text-jet-black"
                 >
                   <Phone className="h-5 w-5" aria-hidden="true" />
                   Call {primaryPhone.display}
@@ -359,7 +359,7 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Directions to the ${place.name}, ${place.address} (opens Google Maps)`}
-                    className="group flex items-center justify-between gap-6 border-t border-charcoal/15 px-2 py-6 transition-colors duration-200 hover:bg-white md:px-4"
+                    className="group flex items-center justify-between gap-6 border-t border-charcoal/15 px-2 py-6 transition-colors duration-200 hover:bg-white active:bg-white md:px-4"
                   >
                     <span>
                       <span className="block font-display text-2xl text-charcoal md:text-3xl">{place.name}</span>
