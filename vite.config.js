@@ -18,6 +18,8 @@ export default defineConfig(({ command }) => {
     },
     build: {
       target: "es2019",
+      // scripts/prerender-ssr.mjs reads the manifest to preload each page's code, then deletes it.
+      manifest: true,
     },
     plugins: [
       react(),

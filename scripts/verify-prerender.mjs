@@ -14,6 +14,11 @@ const routeToFile = (route) => {
 };
 
 const containsRenderedRoot = (html) => /id="root">\s*<[^/]/.test(html);
+// Each page's own content, not just the shared floating button: every page has one <h1>.
+const rootMarkup = (html) => html.slice(html.indexOf('id="root"'));
+const containsPageHeading = (html) => /<h1[\s>]/.test(rootMarkup(html));
+// React writes <!--$!--> when it gave up on part of the page and left it to the browser.
+const hasClientFallback = (html) => rootMarkup(html).includes("<!--$!-->");
 const hasTitleTag = (html) => /<title>[^<]+<\/title>/i.test(html);
 const hasDescriptionMeta = (html) => /name="description"/i.test(html);
 
@@ -53,6 +58,14 @@ for (const route of prerenderRoutes) {
 
   if (!containsRenderedRoot(html)) {
     failures.push(`${route}: file exists but prerendered root markup was not detected`);
+  }
+
+  if (!containsPageHeading(html)) {
+    failures.push(`${route}: page content missing (no <h1> in the prerendered markup)`);
+  }
+
+  if (hasClientFallback(html)) {
+    failures.push(`${route}: part of the page was left for the browser to render (<!--$!--> marker)`);
   }
 
   if (!hasTitleTag(html)) {

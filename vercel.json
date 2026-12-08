@@ -5,8 +5,13 @@
       "handle": "filesystem"
     },
     {
-      "src": "/(.*)",
+      "src": "^/(about|furniture|interiors|academy|contact)/?$",
       "dest": "/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/404/index.html",
+      "status": 404
     }
   ]
 }

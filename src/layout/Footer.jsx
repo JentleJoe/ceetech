@@ -25,7 +25,7 @@ const Footer = () => {
           {/* Company info */}
           <div className="md:col-span-2 lg:col-span-4">
             <Link to="/" aria-label="Ceetech Crafts, home" className="inline-block rounded-sm transition-opacity duration-200 hover:opacity-80">
-              <img src={logoHorizontal} alt="" className="h-10 w-auto" loading="lazy" decoding="async" />
+              <img src={logoHorizontal} alt="" width={613} height={103} className="h-10 w-auto" loading="lazy" decoding="async" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
               Professional furniture manufacturing and interior design services in Benin City. Creating quality furniture and beautiful spaces since 2019.

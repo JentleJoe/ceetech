@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { rm } from "node:fs/promises";
 
 const modeArg = process.argv[2];
 if (!["--with-prerender", "--without-prerender"].includes(modeArg)) {
@@ -35,6 +36,9 @@ try {
   if (modeArg === "--with-prerender") {
     await runCommand("npx vite build --ssr src/entry-server.jsx --outDir dist/server --emptyOutDir false");
     await runCommand("node scripts/prerender-ssr.mjs");
+  } else {
+    // The build manifest is only for the prerender step; don't deploy it.
+    await rm("dist/.vite", { recursive: true, force: true });
   }
 } catch (error) {
   console.error(error.message);

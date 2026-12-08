@@ -10,6 +10,18 @@ if (!process.env.NODE_ENV) {
 const DIST_DIR = path.resolve(process.cwd(), "dist");
 const SERVER_DIR = path.join(DIST_DIR, "server");
 const TEMPLATE_PATH = path.join(DIST_DIR, "index.html");
+const MANIFEST_DIR = path.join(DIST_DIR, ".vite");
+
+// The lazy-loaded page module behind each route (see src/AppRoutes.jsx). Home is part of the
+// main bundle, so it needs nothing extra.
+const routeModules = {
+  "/about": "src/pages/About/index.jsx",
+  "/furniture": "src/pages/Furniture/index.jsx",
+  "/interiors": "src/pages/Interiors/index.jsx",
+  "/academy": "src/pages/Academy/index.jsx",
+  "/contact": "src/pages/Contact/index.jsx",
+  "/404": "src/pages/NotFound.jsx",
+};
 
 const routeMeta = {
   "/": {
@@ -119,6 +131,37 @@ const applyRouteMeta = (html, route) => {
   return next;
 };
 
+// Preload the route's page code (and anything it imports) so it downloads alongside the main
+// script, instead of only once the main script has run and asked for it.
+const addPagePreloads = (html, route, manifest) => {
+  const moduleKey = routeModules[route];
+  if (!moduleKey) {
+    return html;
+  }
+
+  if (!manifest[moduleKey]) {
+    throw new Error(`No build manifest entry for ${moduleKey} (route ${route}). Update routeModules.`);
+  }
+
+  const files = new Set();
+  const styles = new Set();
+  const visit = (key) => {
+    const entry = manifest[key];
+    if (!entry || files.has(entry.file)) return;
+    files.add(entry.file);
+    (entry.css ?? []).forEach((file) => styles.add(file));
+    (entry.imports ?? []).forEach(visit);
+  };
+  visit(moduleKey);
+
+  const tags = [
+    ...[...styles].filter((file) => !html.includes(`/${file}"`)).map((file) => `<link rel="stylesheet" crossorigin href="/${file}">`),
+    ...[...files].filter((file) => !html.includes(`/${file}"`)).map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`),
+  ];
+
+  return tags.length ? html.replace("</head>", `  ${tags.join("\n  ")}\n  </head>`) : html;
+};
+
 const routeToPath = (route) => {
   if (route === "/") {
     return path.join(DIST_DIR, "index.html");
@@ -148,6 +191,7 @@ const loadServerEntry = async () => {
 
 const renderAllRoutes = async () => {
   const template = await readFile(TEMPLATE_PATH, "utf8");
+  const manifest = JSON.parse(await readFile(path.join(MANIFEST_DIR, "manifest.json"), "utf8"));
   const serverEntry = await loadServerEntry();
 
   if (typeof serverEntry.render !== "function") {
@@ -168,6 +212,7 @@ const renderAllRoutes = async () => {
     }
 
     html = applyRouteMeta(html, route);
+    html = addPagePreloads(html, route, manifest);
 
     const outPath = routeToPath(route);
     await mkdir(path.dirname(outPath), { recursive: true });
@@ -175,6 +220,8 @@ const renderAllRoutes = async () => {
   }
 
   await rm(SERVER_DIR, { recursive: true, force: true });
+  // The manifest is only needed here; don't deploy it.
+  await rm(MANIFEST_DIR, { recursive: true, force: true });
 
   console.log(`SSR prerender completed for routes: ${prerenderRoutes.join(", ")}`);
 };

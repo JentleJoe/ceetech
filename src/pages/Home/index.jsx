@@ -88,66 +88,73 @@ const facts = [
   { term: 'Warranty', detail: 'One year on our workmanship' },
 ]
 
+// Widths the Recent Work tiles actually display at, so phones and laptops pick the smallest photo that stays sharp.
+// The page has 1rem padding each side and the container stops growing at 1400px (1368px inside); the grid is 2 columns
+// (0.75rem gap, 1rem from md) up to 1023px, then 4 columns with a 1rem gap.
+const FULL_TILE = '(max-width: 1023px) calc(100vw - 2rem), (max-width: 1399px) calc(50vw - 1.5rem), 676px'
+const HALF_TILE =
+  '(max-width: 767px) calc(50vw - 1.375rem), (max-width: 1023px) calc(50vw - 1.5rem), (max-width: 1399px) calc(25vw - 1.25rem), 330px'
+
 const work = [
   {
     ...picture(litKitchenAvif, litKitchenWebp, litKitchenJpgSrcSet, litKitchenJpg),
     alt: 'White kitchen by Ceetech Crafts with lit glass wall cabinets, a marble island and built-in ovens',
     tile: 'col-span-2 row-span-2',
-    sizes: '(max-width: 1023px) 100vw, 680px',
+    sizes: FULL_TILE,
   },
   {
     ...picture(deskAvif, deskWebp, deskJpgSrcSet, deskJpg),
     alt: 'Home study with a wooden desk, slatted wall panel and lit display shelf made by Ceetech Crafts',
     tile: 'row-span-2',
-    sizes: '(max-width: 1023px) 50vw, 340px',
+    sizes: HALF_TILE,
   },
   {
     ...picture(tvWallAvif, tvWallWebp, tvWallJpgSrcSet, tvWallJpg),
     alt: 'Wooden TV wall unit with slatted panels, warm strip lighting and open shelves',
     tile: 'row-span-2',
-    sizes: '(max-width: 1023px) 50vw, 340px',
+    sizes: HALF_TILE,
   },
   {
     ...picture(livingRoomAvif, livingRoomWebp, livingRoomJpgSrcSet, livingRoomJpg),
     alt: 'Living room with a lit POP ceiling, a large sectional sofa and a dark wood TV wall with shelving',
     tile: 'row-span-2',
-    sizes: '(max-width: 1023px) 50vw, 340px',
+    sizes: HALF_TILE,
   },
   {
     ...picture(greyKitchenAvif, greyKitchenWebp, greyKitchenJpgSrcSet, greyKitchenJpg),
     alt: 'Glossy grey kitchen cabinets with a marble backsplash and built-in oven',
     tile: 'col-span-2',
-    sizes: '(max-width: 1023px) 100vw, 680px',
+    sizes: FULL_TILE,
   },
   {
     ...picture(bedAvif, bedWebp, bedJpgSrcSet, bedJpg),
     alt: 'Upholstered bed frame with fabric samples laid out for the customer to choose from',
     tile: 'row-span-2',
-    sizes: '(max-width: 1023px) 50vw, 340px',
+    sizes: HALF_TILE,
   },
   {
     ...picture(wrapAAvif, wrapAWebp, wrapAJpgSrcSet, wrapAJpg),
     alt: 'New kitchen being fitted, with an island, wall units and built-in ovens still in their protective wrap',
     tile: 'col-span-2',
-    sizes: '(max-width: 1023px) 100vw, 680px',
+    sizes: FULL_TILE,
   },
   {
     ...picture(sofasAvif, sofasWebp, sofasJpgSrcSet, sofasJpg),
     alt: 'Grey fabric sofas and armchair with wooden legs in a living room fitted with blinds',
     tile: 'col-span-2 row-span-2',
-    sizes: '(max-width: 1023px) 100vw, 680px',
+    sizes: FULL_TILE,
   },
   {
     ...picture(marbleTvAvif, marbleTvWebp, marbleTvJpgSrcSet, marbleTvJpg),
     alt: 'TV wall with a marble panel, dark slatted columns and lit shelves',
     tile: 'col-span-2',
-    sizes: '(max-width: 1023px) 100vw, 680px',
+    sizes: FULL_TILE,
   },
   {
     ...picture(wrapBAvif, wrapBWebp, wrapBJpgSrcSet, wrapBJpg),
     alt: 'Kitchen installation in progress, with a pendant light over the island and cabinets still wrapped',
     tile: 'col-span-2',
-    sizes: '(max-width: 1023px) 100vw, 680px',
+    sizes: FULL_TILE,
   },
 ]
 
@@ -240,7 +247,7 @@ const Index = () => {
               webpSrcSet={benchWebp}
               fallbackSrcSet={benchJpgSrcSet}
               fallbackSrc={benchJpg}
-              sizes="(max-width: 1023px) 100vw, 660px"
+              sizes="(max-width: 1023px) calc(100vw - 2rem), (max-width: 1399px) calc(50vw - 3rem), 652px"
               pictureClassName="block"
               className="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[5/4]"
             />
