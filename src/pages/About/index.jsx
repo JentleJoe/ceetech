@@ -50,7 +50,7 @@ const aboutSeoSchema = [
 
 const facts = [
   { term: 'Founded', detail: '2019, in Benin City' },
-  { term: 'Locations', detail: 'Our factory on Sapele Road and two showrooms' },
+  { term: 'Locations', detail: 'Our factory on Sapele Road and three showrooms' },
   { term: 'Customers', detail: '200+ homes and businesses served across Edo State' },
 ]
 
