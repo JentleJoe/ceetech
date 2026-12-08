@@ -1,143 +1,261 @@
 import Header from '../../layout/Header'
 import Footer from '../../layout/Footer'
-import { BookOpen, Users, Award, Clock, Phone } from 'lucide-react'
-import logoIconGold from '../../assets/logoIconGold.png'
+import { Phone } from 'lucide-react'
 import SEO from '../../components/SEO'
 import OptimizedPicture from '../../components/OptimizedPicture'
+import FAQAccordion from '../../components/FAQAccordion'
+import { socialLinks } from '../../components/SocialLinks'
 
-// Import images
-import furnitureApprenticeAvif from '../../assets/furniture-apprentice.jpg?w=640;960;1280;1600;1920;2500&format=avif&as=srcset&withoutEnlargement'
-import furnitureApprenticeWebp from '../../assets/furniture-apprentice.jpg?w=640;960;1280;1600;1920;2500&format=webp&as=srcset&withoutEnlargement'
-import furnitureApprenticeJpgSrcSet from '../../assets/furniture-apprentice.jpg?w=640;960;1280;1600;1920;2500&format=jpg&as=srcset&withoutEnlargement'
-import furnitureApprenticeJpg from '../../assets/furniture-apprentice.jpg?w=1600&format=jpg&withoutEnlargement'
+// Import images: real photos from the academy in Benin City
+import sawingAvif from '../../assets/academy-images/IMG-20260711-WA0063.jpg.jpeg?w=640;960;1280;1600;1920&format=avif&as=srcset&withoutEnlargement'
+import sawingWebp from '../../assets/academy-images/IMG-20260711-WA0063.jpg.jpeg?w=640;960;1280;1600;1920&format=webp&as=srcset&withoutEnlargement'
+import sawingJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0063.jpg.jpeg?w=640;960;1280;1600;1920&format=jpg&as=srcset&withoutEnlargement'
+import sawingJpg from '../../assets/academy-images/IMG-20260711-WA0063.jpg.jpeg?w=1600&format=jpg&withoutEnlargement'
+import sewingAvif from '../../assets/academy-images/IMG-20260711-WA0061.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import sewingWebp from '../../assets/academy-images/IMG-20260711-WA0061.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import sewingJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0061.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import sewingJpg from '../../assets/academy-images/IMG-20260711-WA0061.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import certGroupAvif from '../../assets/academy-images/IMG-20260711-WA0042.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import certGroupWebp from '../../assets/academy-images/IMG-20260711-WA0042.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import certGroupJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0042.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import certGroupJpg from '../../assets/academy-images/IMG-20260711-WA0042.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import certPortraitAvif from '../../assets/academy-images/IMG-20260711-WA0049.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import certPortraitWebp from '../../assets/academy-images/IMG-20260711-WA0049.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import certPortraitJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0049.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import certPortraitJpg from '../../assets/academy-images/IMG-20260711-WA0049.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import stoolAvif from '../../assets/academy-images/IMG-20260711-WA0065.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import stoolWebp from '../../assets/academy-images/IMG-20260711-WA0065.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import stoolJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0065.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import stoolJpg from '../../assets/academy-images/IMG-20260711-WA0065.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import benchAvif from '../../assets/academy-images/IMG-20260711-WA0059.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import benchWebp from '../../assets/academy-images/IMG-20260711-WA0059.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import benchJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0059.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import benchJpg from '../../assets/academy-images/IMG-20260711-WA0059.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import uniformsAvif from '../../assets/academy-images/IMG-20260711-WA0071.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import uniformsWebp from '../../assets/academy-images/IMG-20260711-WA0071.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import uniformsJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0071.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import uniformsJpg from '../../assets/academy-images/IMG-20260711-WA0071.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import certRowAvif from '../../assets/academy-images/IMG-20260711-WA0057.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import certRowWebp from '../../assets/academy-images/IMG-20260711-WA0057.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import certRowJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0057.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import certRowJpg from '../../assets/academy-images/IMG-20260711-WA0057.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+
+import workshopGroupAvif from '../../assets/academy-images/IMG-20260711-WA0034.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import workshopGroupWebp from '../../assets/academy-images/IMG-20260711-WA0034.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import workshopGroupJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0034.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import workshopGroupJpg from '../../assets/academy-images/IMG-20260711-WA0034.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import certSoloAvif from '../../assets/academy-images/IMG-20260711-WA0046.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import certSoloWebp from '../../assets/academy-images/IMG-20260711-WA0046.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import certSoloJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0046.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import certSoloJpg from '../../assets/academy-images/IMG-20260711-WA0046.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import apprenticesAvif from '../../assets/academy-images/IMG-20260711-WA0067.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import apprenticesWebp from '../../assets/academy-images/IMG-20260711-WA0067.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import apprenticesJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0067.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import apprenticesJpg from '../../assets/academy-images/IMG-20260711-WA0067.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import fourTraineesAvif from '../../assets/academy-images/IMG-20260711-WA0069.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import fourTraineesWebp from '../../assets/academy-images/IMG-20260711-WA0069.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import fourTraineesJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0069.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import fourTraineesJpg from '../../assets/academy-images/IMG-20260711-WA0069.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+import classPhotoAvif from '../../assets/academy-images/IMG-20260711-WA0073.jpg.jpeg?w=400;640;960;1280&format=avif&as=srcset&withoutEnlargement'
+import classPhotoWebp from '../../assets/academy-images/IMG-20260711-WA0073.jpg.jpeg?w=400;640;960;1280&format=webp&as=srcset&withoutEnlargement'
+import classPhotoJpgSrcSet from '../../assets/academy-images/IMG-20260711-WA0073.jpg.jpeg?w=400;640;960;1280&format=jpg&as=srcset&withoutEnlargement'
+import classPhotoJpg from '../../assets/academy-images/IMG-20260711-WA0073.jpg.jpeg?w=960&format=jpg&withoutEnlargement'
+
+const picture = (avifSrcSet, webpSrcSet, fallbackSrcSet, fallbackSrc) => ({ avifSrcSet, webpSrcSet, fallbackSrcSet, fallbackSrc })
+
+const sawingImg = picture(sawingAvif, sawingWebp, sawingJpgSrcSet, sawingJpg)
+const sewingImg = picture(sewingAvif, sewingWebp, sewingJpgSrcSet, sewingJpg)
+
+const faqs = [
+  {
+    question: 'Is Ceetech Crafts a furniture academy in Benin City?',
+    answer:
+      'Yes. Ceetech Crafts runs a furniture academy in Benin City where students receive practical, factory-based training in furniture making.',
+  },
+  {
+    question: 'Who can enroll in the furniture training programs?',
+    answer:
+      'Both beginners and experienced craftspeople can enroll. The academy offers a foundation track and an advanced mastery track.',
+  },
+  {
+    question: 'Do students work on practical furniture projects?',
+    answer:
+      'Yes. Students complete hands-on projects in an active production environment to build job-ready furniture making skills.',
+  },
+]
+
+const academySeoSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'EducationalOrganization',
+    name: 'Ceetech Crafts Furniture Academy',
+    url: 'https://ceetechcrafts.com/academy',
+    description: 'Furniture academy in Benin City offering practical furniture making training for beginners and advanced learners.',
+    telephone: '+234-906-961-6141',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Benin City',
+      addressRegion: 'Edo State',
+      addressCountry: 'NG',
+    },
+    areaServed: ['Benin City', 'Edo State'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Furniture Training Programs',
+      itemListElement: [
+        { '@type': 'Course', name: 'Foundation Program in Furniture Making', courseMode: 'onsite' },
+        { '@type': 'Course', name: 'Advanced Mastery Program in Furniture Craftsmanship', courseMode: 'onsite' },
+      ],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    // Same data as the visible FAQ below, so the markup always matches the page.
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  },
+]
+
+const reasons = [
+  { title: 'Factory-Based Learning', text: 'Train inside our active furniture factory, where design, fabrication, and finishing happen every day.' },
+  { title: 'Hands-On Training', text: '80% practical work with professional-grade tools and equipment.' },
+  { title: 'Experienced Instructors', text: 'Learn directly from the furniture makers who build for our clients, with close mentorship on precision and quality.' },
+  { title: 'Complete Curriculum', text: 'From wood selection to final finishing, including client projects and professional workshop workflow.' },
+  { title: 'Recognized Certification', text: 'Certificates valued by furniture workshops and employers.' },
+]
+
+const programs = [
+  {
+    title: 'Foundation Program',
+    subtitle: 'For absolute beginners',
+    duration: '3–6 months',
+    description:
+      'Perfect for those new to furniture making. Learn from the ground up with hands-on training in our fully equipped workshop.',
+    highlights: [
+      'Wood identification and selection',
+      'Basic hand tools and power tools',
+      'Fundamental joinery techniques',
+      'Safety protocols and workshop practices',
+      'Measuring, marking, and cutting',
+      'Assembly and finishing basics',
+    ],
+    projects: ['Simple stool', 'Basic shelf', 'Small cabinet'],
+    certification: 'Foundation Certificate in Furniture Making',
+    dark: false,
+  },
+  {
+    title: 'Advanced Mastery Program',
+    subtitle: 'For experienced craftspeople',
+    duration: '4–8 months',
+    description:
+      'Designed for those with furniture-making experience who want to refine their skills and learn advanced techniques.',
+    highlights: [
+      'Complex joinery and mortise techniques',
+      'Advanced finishing and restoration',
+      'Custom design and client consultation',
+      'Business aspects of furniture making',
+      'Quality control and precision work',
+      'Specialized tools and machinery',
+    ],
+    projects: ['Dining table set', 'Custom wardrobe', 'Upholstered chair'],
+    certification: 'Advanced Certificate in Furniture Craftsmanship',
+    dark: true,
+  },
+]
+
+// Bento gallery of every academy photo. `tile` sets the grid span; the grid packs densely so
+// portrait and landscape tiles interlock on both the 2-column (mobile) and 4-column (desktop) grid.
+const gallery = [
+  {
+    image: picture(certGroupAvif, certGroupWebp, certGroupJpgSrcSet, certGroupJpg),
+    alt: 'Ceetech Crafts Academy graduates in workshop overalls holding their furniture making certificates',
+    tile: 'col-span-2 row-span-2',
+    sizes: '(max-width: 1024px) 100vw, 50vw',
+  },
+  {
+    image: picture(certPortraitAvif, certPortraitWebp, certPortraitJpgSrcSet, certPortraitJpg),
+    alt: 'Ceetech Crafts Academy student in a hard hat and safety vest holding his certificate',
+    tile: 'row-span-2',
+    sizes: '(max-width: 1024px) 50vw, 25vw',
+  },
+  {
+    image: picture(stoolAvif, stoolWebp, stoolJpgSrcSet, stoolJpg),
+    alt: 'Academy students gathered around a stool frame they built in the workshop',
+    tile: '',
+    sizes: '(max-width: 1024px) 50vw, 25vw',
+  },
+  {
+    image: picture(benchAvif, benchWebp, benchJpgSrcSet, benchJpg),
+    alt: 'Furniture making students measuring and cutting boards at a workbench in the Ceetech factory, Benin City',
+    tile: '',
+    sizes: '(max-width: 1024px) 50vw, 25vw',
+  },
+  {
+    image: picture(certSoloAvif, certSoloWebp, certSoloJpgSrcSet, certSoloJpg),
+    alt: 'Academy graduate in a hard hat and Ceetech safety vest holding his furniture making certificate',
+    tile: 'row-span-2',
+    sizes: '(max-width: 1024px) 50vw, 25vw',
+  },
+  {
+    image: picture(workshopGroupAvif, workshopGroupWebp, workshopGroupJpgSrcSet, workshopGroupJpg),
+    alt: 'Ceetech Crafts Academy students and trainees gathered inside the furniture workshop in Benin City',
+    tile: 'col-span-2 row-span-2',
+    sizes: '(max-width: 1024px) 100vw, 50vw',
+  },
+  {
+    image: picture(fourTraineesAvif, fourTraineesWebp, fourTraineesJpgSrcSet, fourTraineesJpg),
+    alt: 'Four Ceetech Crafts Academy trainees in uniform outside the training workshop',
+    tile: 'row-span-2',
+    sizes: '(max-width: 1024px) 50vw, 25vw',
+    position: 'object-[50%_35%]',
+  },
+  {
+    image: picture(uniformsAvif, uniformsWebp, uniformsJpgSrcSet, uniformsJpg),
+    alt: 'Ceetech Crafts Academy students in branded uniforms outside the workshop in Benin City',
+    tile: 'col-span-2',
+    sizes: '(max-width: 1024px) 100vw, 50vw',
+    position: 'object-[50%_30%]',
+  },
+  {
+    image: picture(apprenticesAvif, apprenticesWebp, apprenticesJpgSrcSet, apprenticesJpg),
+    alt: 'Furniture apprentices in Ceetech overalls and school uniforms outside the training workshop',
+    tile: 'col-span-2',
+    sizes: '(max-width: 1024px) 100vw, 50vw',
+    position: 'object-[50%_30%]',
+  },
+  {
+    image: picture(certRowAvif, certRowWebp, certRowJpgSrcSet, certRowJpg),
+    alt: 'A row of Ceetech Crafts Academy graduates holding certificates in the furniture showroom',
+    tile: 'col-span-2',
+    sizes: '(max-width: 1024px) 100vw, 50vw',
+    position: 'object-[50%_35%]',
+  },
+  {
+    image: picture(classPhotoAvif, classPhotoWebp, classPhotoJpgSrcSet, classPhotoJpg),
+    alt: 'Ceetech Crafts Academy class photo outside the furniture workshop in Benin City',
+    tile: 'col-span-2',
+    sizes: '(max-width: 1024px) 100vw, 50vw',
+    position: 'object-[50%_30%]',
+  },
+]
+
+const ENROLL_HREF =
+  'https://wa.me/2348138461999?text=Hello%20Ceetech%20Crafts%2C%20I%27d%20like%20to%20enroll%20in%20your%20academy%20courses'
+const ACADEMY_CHAT_HREF =
+  'https://wa.me/2348215410110?text=Hello%20Ceetech%20Crafts%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20academy%20courses'
+const programHref = (title) =>
+  `https://wa.me/2348138461999?text=${encodeURIComponent(`Hello Ceetech Crafts, I'm interested in the ${title} at your academy`)}`
+
+const WhatsAppIcon = socialLinks.find((s) => s.name === 'WhatsApp').Icon
+
+const primaryButton =
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-ivory-gold px-8 py-3 text-lg font-semibold text-jet-black transition-colors duration-200 hover:bg-warm-gold'
 
 const Academy = () => {
-  const academySeoSchema = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'EducationalOrganization',
-      name: 'Ceetech Crafts Furniture Academy',
-      url: 'https://ceetechcrafts.com/academy',
-      description: 'Furniture academy in Benin City offering practical furniture making training for beginners and advanced learners.',
-      telephone: '+234-906-961-6141',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Benin City',
-        addressRegion: 'Edo State',
-        addressCountry: 'NG'
-      },
-      areaServed: ['Benin City', 'Edo State'],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Furniture Training Programs',
-        itemListElement: [
-          {
-            '@type': 'Course',
-            name: 'Foundation Program in Furniture Making',
-            courseMode: 'onsite'
-          },
-          {
-            '@type': 'Course',
-            name: 'Advanced Mastery Program in Furniture Craftsmanship',
-            courseMode: 'onsite'
-          }
-        ]
-      }
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Is Ceetech Crafts a furniture academy in Benin City?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Ceetech Crafts runs a furniture academy in Benin City where students receive practical, factory-based training in furniture making.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Who can enroll in the furniture training programs?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Both beginners and experienced craftspeople can enroll. The academy offers a foundation track and an advanced mastery track.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Do students work on practical furniture projects?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Students complete hands-on projects in an active production environment to build job-ready furniture making skills.'
-          }
-        }
-      ]
-    }
-  ]
-
-  const programs = [
-    {
-      title: "Foundation Program",
-      subtitle: "For Absolute Beginners",
-      duration: "3-6 Months",
-      level: "Beginner",
-      description: "Perfect for those new to furniture making. Learn from the ground up with hands-on training in our fully equipped workshop.",
-      highlights: [
-        "Wood identification and selection",
-        "Basic hand tools and power tools",
-        "Fundamental joinery techniques",
-        "Safety protocols and workshop practices",
-        "Measuring, marking, and cutting",
-        "Assembly and finishing basics"
-      ],
-      projects: ["Simple stool", "Basic shelf", "Small cabinet"],
-      certification: "Foundation Certificate in Furniture Making",
-      icon: "🌱"
-    },
-    {
-      title: "Advanced Mastery Program",
-      subtitle: "For Experienced Craftspeople",
-      duration: "4-8 Months",
-      level: "Advanced",
-      description: "Designed for those with furniture-making experience who want to refine their skills and learn advanced techniques.",
-      highlights: [
-        "Complex joinery and mortise techniques",
-        "Advanced finishing and restoration",
-        "Custom design and client consultation",
-        "Business aspects of furniture making",
-        "Quality control and precision work",
-        "Specialized tools and machinery"
-      ],
-      projects: ["Dining table set", "Custom wardrobe", "Upholstered chair"],
-      certification: "Advanced Certificate in Furniture Craftsmanship",
-      icon: "🏆"
-    }
-  ]
-
-  const features = [
-    {
-      icon: Users,
-      title: "Master Craftsmen Instructors",
-      description: "Learn from experienced furniture makers who have perfected their craft over decades"
-    },
-    {
-      icon: BookOpen,
-      title: "Comprehensive Furniture Training",
-      description: "From wood selection to final finishing - master every aspect of furniture making"
-    },
-    {
-      icon: Award,
-      title: "Industry-Recognized Certification",
-      description: "Receive certificates that are valued by furniture workshops and employers"
-    },
-    {
-      icon: Clock,
-      title: "Flexible Learning Paths",
-      description: "Full-time intensive or part-time evening classes to fit your schedule"
-    }
-  ]
-
   return (
     <div className="min-h-screen bg-white">
       <SEO
@@ -149,268 +267,199 @@ const Academy = () => {
         schema={academySeoSchema}
       />
       <Header />
-      
-      {/* Hero Section */}
-      <div className="pt-24 pb-16 relative min-h-[60vh] flex items-center overflow-hidden">
+
+      {/* Hero */}
+      <section className="on-dark relative flex min-h-[65vh] items-center overflow-hidden pt-32 pb-16">
         <OptimizedPicture
-          alt="Furniture apprenticeship training background"
-          avifSrcSet={furnitureApprenticeAvif}
-          webpSrcSet={furnitureApprenticeWebp}
-          fallbackSrcSet={furnitureApprenticeJpgSrcSet}
-          fallbackSrc={furnitureApprenticeJpg}
+          alt="Ceetech Crafts Academy students sawing timber during a woodwork lesson in Benin City"
+          {...sawingImg}
           sizes="100vw"
           pictureClassName="absolute inset-0 block"
           className="h-full w-full object-cover"
           loading="eager"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-black/40"></div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="flex justify-center mb-4">
-              <img 
-                src={logoIconGold} 
-                alt="Ceetech Crafts Logo" 
-                className="h-12 w-auto"
-              />
-            </div>
-            <h1 className="text-4xl md:text-6xl font-display text-white mb-6 drop-shadow-lg">
+        <div className="absolute inset-0 bg-black/55"></div>
+        <div className="container relative z-10 mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <h1 className="mb-6 font-display text-4xl leading-tight text-white drop-shadow-lg md:text-6xl">
               Ceetech Crafts <span className="text-ivory-gold">Academy</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/90 leading-relaxed mb-8 drop-shadow-md">
-              We train visionaries, not just designers. Master the craft of furniture making and transform your creative passion into professional expertise.
+            <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-white/90 drop-shadow-md md:text-xl">
+              We train visionaries, not just designers. Master the craft of furniture making and turn your creative passion into professional expertise.
             </p>
-            <a 
-              href="https://wa.me/2348138461999?text=Hello%20Ceetech%20Crafts%2C%20I%27d%20like%20to%20enroll%20in%20your%20academy%20courses"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-ivory-gold text-charcoal px-8 py-3 rounded-lg text-lg font-semibold hover:scale-105 transition-transform duration-200 shadow-lg inline-flex items-center space-x-2"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.567-.01-.197 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.785"/>
-              </svg>
-              <span>Enroll Today</span>
+            <a href={ENROLL_HREF} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+              <WhatsAppIcon className="h-5 w-5" />
+              Enroll today
             </a>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Features Section */}
-      <section className="py-16 bg-white">
+      {/* Why learners choose us */}
+      <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-display text-charcoal text-center mb-12">
-              Why Choose Our Academy?
-            </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {features.map((feature, index) => (
-                <div key={index} className="text-center">
-                  <div className="bg-ivory-gold w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <feature.icon className="w-8 h-8 text-charcoal" />
+          <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 className="mb-6 font-display text-3xl leading-tight text-charcoal md:text-5xl">
+                Why Learners Choose Our Furniture Academy in Benin
+              </h2>
+              <p className="mb-10 text-lg leading-relaxed text-charcoal/75">
+                Our academy combines classroom guidance with real workshop execution, so students gain practical skills that match modern furniture industry standards. Training is delivered in Benin City with close mentorship, production exposure, and structured project work.
+              </p>
+              <dl className="border-b border-charcoal/15">
+                {reasons.map((reason) => (
+                  <div key={reason.title} className="border-t border-charcoal/15 py-5 sm:grid sm:grid-cols-[13rem_1fr] sm:gap-6">
+                    <dt className="mb-1 font-display text-xl text-charcoal sm:mb-0">{reason.title}</dt>
+                    <dd className="text-charcoal/75">{reason.text}</dd>
                   </div>
-                  <h3 className="text-xl font-semibold text-charcoal mb-3">{feature.title}</h3>
-                  <p className="text-charcoal/80">{feature.description}</p>
-                </div>
-              ))}
+                ))}
+              </dl>
             </div>
+            <OptimizedPicture
+              alt="Instructor teaching Ceetech Crafts Academy students to use an industrial sewing machine for upholstery"
+              {...sewingImg}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              pictureClassName="block lg:sticky lg:top-28"
+              className="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[4/5]"
+            />
           </div>
         </div>
       </section>
 
-      {/* Programs Section */}
-      <section className="py-16 bg-soft-gold">
+      {/* Programs */}
+      <section className="bg-soft-gold py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-4">
-                Our Training Programs
-              </h2>
-              <p className="text-lg text-charcoal/80 max-w-3xl mx-auto">
-                Choose the program that matches your current skill level and career goals. Both programs combine theoretical knowledge with extensive hands-on practice.
-              </p>
-            </div>
-            <div className="grid lg:grid-cols-2 gap-8">
-              {programs.map((program, index) => (
-                <div key={index} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                  {/* Program Header */}
-                  <div className={`p-6 text-center ${index === 0 ? 'bg-gradient-to-br from-green-50 to-green-100' : 'bg-gradient-to-br from-amber-50 to-amber-100'}`}>
-                    <div className="text-4xl mb-3">{program.icon}</div>
-                    <h3 className="text-2xl font-display text-charcoal mb-2">{program.title}</h3>
-                    <p className="text-charcoal font-semibold mb-3">{program.subtitle}</p>
-                    <div className="flex items-center justify-center text-charcoal/70 mb-2">
-                      <Clock className="w-4 h-4 mr-2" />
-                      <span className="font-medium">{program.duration}</span>
-                    </div>
-                    <span className={`inline-block px-4 py-1 rounded-full text-sm font-medium ${
-                      index === 0 ? 'bg-green-200 text-green-800' : 'bg-amber-200 text-amber-800'
-                    }`}>
-                      {program.level} Level
-                    </span>
-                  </div>
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <h2 className="mb-6 font-display text-3xl text-charcoal md:text-5xl">Our Training Programs</h2>
+            <p className="text-lg text-charcoal/80">
+              Choose the program that matches your current skill level and career goals. Both combine theory with extensive hands-on practice.
+            </p>
+          </div>
 
-                  {/* Program Content */}
-                  <div className="p-6">
-                    <p className="text-charcoal/80 mb-6 leading-relaxed">{program.description}</p>
-                    
-                    {/* Curriculum Highlights */}
-                    <div className="mb-6">
-                      <h4 className="font-semibold text-charcoal mb-4 flex items-center">
-                        <BookOpen className="w-5 h-5 mr-2 text-charcoal" />
-                        Curriculum Highlights
-                      </h4>
-                      <div className="space-y-2">
-                        {program.highlights.map((highlight, highlightIndex) => (
-                          <div key={highlightIndex} className="flex items-start text-sm text-charcoal/70">
-                            <span className="w-2 h-2 bg-charcoal rounded-full mr-3 mt-2 flex-shrink-0"></span>
-                            <span>{highlight}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+            {programs.map((program) => {
+              const tone = program.dark
+                ? {
+                    panel: 'on-dark bg-charcoal',
+                    title: 'text-ivory-gold',
+                    body: 'text-white/80',
+                    strong: 'text-white',
+                    rule: 'border-white/20',
+                    chip: 'border-white/30 text-white/90',
+                  }
+                : {
+                    panel: 'bg-white',
+                    title: 'text-charcoal',
+                    body: 'text-charcoal/75',
+                    strong: 'text-charcoal',
+                    rule: 'border-charcoal/15',
+                    chip: 'border-charcoal/25 text-charcoal/85',
+                  }
+              return (
+                <article key={program.title} className={`flex flex-col rounded-2xl p-6 sm:p-8 md:p-10 ${tone.panel}`}>
+                  <h3 className={`font-display text-3xl md:text-4xl ${tone.title}`}>{program.title}</h3>
+                  <p className={`mt-2 text-lg font-medium ${tone.strong}`}>{program.subtitle}</p>
 
-                    {/* Practical Projects */}
-                    <div className="mb-6">
-                      <h4 className="font-semibold text-charcoal mb-3 flex items-center">
-                        <Award className="w-5 h-5 mr-2 text-charcoal" />
-                        Practical Projects
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {program.projects.map((project, projectIndex) => (
-                          <span key={projectIndex} className="bg-soft-gold text-charcoal px-3 py-1 rounded-full text-xs font-medium">
-                            {project}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
+                  <dl className={`mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-y py-4 ${tone.rule}`}>
+                    <dt className={tone.body}>Duration</dt>
+                    <dd className={`font-medium ${tone.strong}`}>{program.duration}</dd>
+                    <dt className={tone.body}>Certificate</dt>
+                    <dd className={`font-medium ${tone.strong}`}>{program.certification}</dd>
+                  </dl>
 
-                    {/* Certification */}
-                    <div className="bg-soft-gold p-4 rounded-lg mb-6">
-                      <h4 className="font-semibold text-charcoal mb-2 text-sm">Upon Completion:</h4>
-                      <p className="text-charcoal text-sm font-medium">{program.certification}</p>
-                    </div>
+                  <p className={`mt-6 leading-relaxed ${tone.body}`}>{program.description}</p>
 
-                    {/* CTA Button */}
+                  <h4 className={`mt-8 mb-3 font-display text-xl ${tone.strong}`}>What you&apos;ll learn</h4>
+                  <ul>
+                    {program.highlights.map((highlight) => (
+                      <li key={highlight} className={`border-t py-2.5 ${tone.rule} ${tone.body}`}>
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <h4 className={`mt-8 mb-3 font-display text-xl ${tone.strong}`}>Projects you&apos;ll build</h4>
+                  <ul className="flex flex-wrap gap-2">
+                    {program.projects.map((project) => (
+                      <li key={project} className={`rounded-full border px-4 py-1.5 text-sm font-medium ${tone.chip}`}>
+                        {project}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto pt-10">
                     <a
-                      href={`https://wa.me/2348138461999?text=Hello%20Ceetech%20Crafts%2C%20I'm%20interested%20in%20the%20${program.title}%20at%20your%20academy`}
+                      href={programHref(program.title)}
+                      aria-label={`Ask about the ${program.title} on WhatsApp`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full bg-ivory-gold text-charcoal py-3 px-4 rounded-lg hover:scale-105 transition-transform duration-200 font-semibold flex items-center justify-center space-x-2"
+                      className={`${primaryButton} w-full`}
                     >
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.567-.01-.197 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.785"/>
-                      </svg>
-                      <span>Inquire About This Program</span>
+                      <WhatsAppIcon className="h-5 w-5" />
+                      Ask about this program
                     </a>
                   </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Additional Info */}
-            <div className="mt-16 bg-white rounded-2xl p-8 shadow-lg">
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-display text-charcoal mb-4">What Makes Our Academy Special?</h3>
-                <p className="text-charcoal/80 max-w-3xl mx-auto">
-                  Our academy is located right within our active furniture factory, giving students unparalleled access to real-world furniture production environments.
-                </p>
-              </div>
-              <div className="grid md:grid-cols-3 gap-8">
-                <div className="text-center">
-                  <div className="bg-ivory-gold w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">🏭</span>
-                  </div>
-                  <h4 className="font-semibold text-charcoal mb-2">Factory-Based Learning</h4>
-                  <p className="text-charcoal/70 text-sm">Learn in our active production facility alongside experienced craftsmen</p>
-                </div>
-                <div className="text-center">
-                  <div className="bg-ivory-gold w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">🔨</span>
-                  </div>
-                  <h4 className="font-semibold text-charcoal mb-2">Hands-On Training</h4>
-                  <p className="text-charcoal/70 text-sm">80% practical work with professional-grade tools and equipment</p>
-                </div>
-                <div className="text-center">
-                  <div className="bg-ivory-gold w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">👨‍🏫</span>
-                  </div>
-                  <h4 className="font-semibold text-charcoal mb-2">Master Craftsmen</h4>
-                  <p className="text-charcoal/70 text-sm">Learn directly from our experienced furniture makers with years of expertise</p>
-                </div>
-              </div>
-            </div>
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 bg-charcoal">
+      {/* Gallery */}
+      <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="flex justify-center mb-4">
-              <img 
-                src={logoIconGold} 
-                alt="Ceetech Crafts Logo" 
-                className="h-10 w-auto"
-              />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-display text-ivory-gold mb-6">
-              Ready to Start Your Journey?
-            </h2>
-            <p className="text-xl text-white/90 mb-8">
-              Join hundreds of students who have transformed their careers with our academy
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <h2 className="mb-6 font-display text-3xl text-charcoal md:text-5xl">Inside the Academy</h2>
+            <p className="text-lg text-charcoal/75">
+              Our students at work in the factory, and on the day they receive their certificates.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="https://wa.me/2348215410110?text=Hello%20Ceetech%20Crafts%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20academy%20courses"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-green-600 text-white px-8 py-3 rounded-lg text-lg font-semibold hover:scale-105 transition-transform duration-200 flex items-center justify-center space-x-2"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.567-.01-.197 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.785"/>
-                </svg>
-                <span>Learn More</span>
+          </div>
+          <ul className="mx-auto grid max-w-6xl auto-rows-[10rem] grid-flow-row-dense grid-cols-2 gap-3 md:auto-rows-[14rem] md:gap-4 lg:grid-cols-4">
+            {gallery.map((photo) => (
+              <li key={photo.alt} className={`overflow-hidden rounded-xl bg-light-cream ${photo.tile}`}>
+                <OptimizedPicture
+                  alt={photo.alt}
+                  {...photo.image}
+                  sizes={photo.sizes}
+                  pictureClassName="block h-full"
+                  className={`h-full w-full object-cover ${photo.position ?? ''}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-light-cream py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="mb-10 text-center font-display text-3xl text-charcoal md:text-4xl">Common Questions</h2>
+          <FAQAccordion items={faqs} defaultIndex={-1} />
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <section className="on-dark bg-charcoal py-16">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-4xl text-center">
+            <h2 className="mb-6 font-display text-3xl text-ivory-gold md:text-4xl">Ready to Start Your Journey?</h2>
+            <p className="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-white/90">
+              Tell us about your experience and goals, and we&apos;ll help you choose the right program.
+            </p>
+            <div className="flex flex-col justify-center gap-4 sm:flex-row">
+              <a href={ACADEMY_CHAT_HREF} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+                <WhatsAppIcon className="h-5 w-5" />
+                Chat on WhatsApp
               </a>
-              <a 
+              <a
                 href="tel:+2348138461999"
-                className="border-2 border-ivory-gold text-ivory-gold px-8 py-3 rounded-lg text-lg font-semibold hover:scale-105 transition-transform duration-200 flex items-center justify-center space-x-2"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ivory-gold px-8 py-3 text-lg font-semibold text-ivory-gold transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black"
               >
-                <Phone className="w-5 h-5" />
-                <span>Call Now</span>
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                Call Now
               </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-display text-charcoal mb-6">
-              Why Learners Choose Our Furniture Academy in Benin
-            </h2>
-            <p className="text-lg text-charcoal/80 max-w-4xl mx-auto mb-8">
-              Our academy combines classroom guidance with real workshop execution, so students gain practical skills that match modern furniture industry standards. Training is delivered in Benin City with close mentorship, production exposure, and structured project work.
-            </p>
-            <div className="grid md:grid-cols-3 gap-6 text-left">
-              <div className="bg-soft-gold rounded-xl p-6">
-                <h3 className="font-semibold text-charcoal mb-2">Factory-Based Curriculum</h3>
-                <p className="text-charcoal/75 text-sm">
-                  Learn directly in a live production space where design, fabrication, and finishing are practiced daily.
-                </p>
-              </div>
-              <div className="bg-soft-gold rounded-xl p-6">
-                <h3 className="font-semibold text-charcoal mb-2">Career-Ready Skills</h3>
-                <p className="text-charcoal/75 text-sm">
-                  Build core and advanced competencies in furniture making, client projects, and professional workshop workflow.
-                </p>
-              </div>
-              <div className="bg-soft-gold rounded-xl p-6">
-                <h3 className="font-semibold text-charcoal mb-2">Mentorship by Experts</h3>
-                <p className="text-charcoal/75 text-sm">
-                  Receive guidance from experienced craftsmen focused on precision, quality, and long-term growth in the trade.
-                </p>
-              </div>
             </div>
           </div>
         </div>
