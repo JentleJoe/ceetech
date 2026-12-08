@@ -125,6 +125,10 @@ const Header = () => {
               srcSet={`${logoVerticalSmall} 224w, ${logoVertical} 449w`}
               sizes="(max-width: 768px) 112px, 185px"
               alt=""
+              // The file's real size, so the browser reserves the logo's width before it
+              // downloads and the desktop links don't slide sideways when it arrives.
+              width={449}
+              height={272}
               className={`w-auto transition-[height] duration-200 ease-out ${scrolled ? 'h-12' : 'h-16'}`}
               loading="eager"
               fetchpriority="high"

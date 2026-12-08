@@ -19,9 +19,24 @@ const Lightbox = ({ photos, className = '', tileClassName = '', imageClassName =
   const isOpen = index >= 0
   if (isOpen) shownIndex.current = index
   const photo = shownIndex.current >= 0 ? photos[shownIndex.current] : null
+  // Which way the last swipe or arrow button moved (1 = next, -1 = previous, 0 = no slide),
+  // and the photo that has finished loading, so the slide starts only once there is a picture.
+  const [direction, setDirection] = useState(0)
+  const [loadedSrc, setLoadedSrc] = useState('')
 
   const close = useCallback(() => dialogRef.current?.close(), [])
-  const step = useCallback((by) => setIndex((i) => (i + by + photos.length) % photos.length), [photos.length])
+  // `slide` is false for keyboard arrows: those change photo instantly.
+  const step = useCallback(
+    (by, slide = true) => {
+      setDirection(slide ? by : 0)
+      setIndex((i) => (i + by + photos.length) % photos.length)
+    },
+    [photos.length]
+  )
+  const open = (i) => {
+    setDirection(0)
+    setIndex(i)
+  }
 
   // Open the dialog after the photo has rendered, so focus lands on the close button.
   useEffect(() => {
@@ -43,8 +58,8 @@ const Lightbox = ({ photos, className = '', tileClassName = '', imageClassName =
   }, [isOpen])
 
   const onKeyDown = (e) => {
-    if (e.key === 'ArrowRight') step(1)
-    if (e.key === 'ArrowLeft') step(-1)
+    if (e.key === 'ArrowRight') step(1, false)
+    if (e.key === 'ArrowLeft') step(-1, false)
   }
 
   const onTouchEnd = (e) => {
@@ -64,7 +79,7 @@ const Lightbox = ({ photos, className = '', tileClassName = '', imageClassName =
           <li key={p.alt} className={`${tileClassName} ${p.tile ?? ''}`}>
             <button
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => open(i)}
               className="group block h-full w-full cursor-zoom-in overflow-hidden rounded-xl"
               aria-label={`View full image: ${p.alt}`}
             >
@@ -117,7 +132,11 @@ const Lightbox = ({ photos, className = '', tileClassName = '', imageClassName =
                 sizes="100vw"
                 loading="eager"
                 pictureClassName="flex h-full w-full items-center justify-center"
-                className="max-h-full max-w-full rounded-lg object-contain"
+                className="lightbox-photo max-h-full max-w-full rounded-lg object-contain"
+                data-dir={direction}
+                data-loaded={loadedSrc === photo.fallbackSrc ? '' : undefined}
+                onLoad={() => setLoadedSrc(photo.fallbackSrc)}
+                onError={() => setLoadedSrc(photo.fallbackSrc)}
               />
               <button
                 type="button"

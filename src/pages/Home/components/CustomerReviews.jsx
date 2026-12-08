@@ -3,6 +3,12 @@ import { Star } from 'lucide-react'
 
 const ELFSIGHT_SCRIPT_SRC = 'https://elfsightcdn.com/platform.js'
 
+// Space held for the Google reviews widget before it loads, so the sections below don't jump
+// down when it arrives. Each value is the smallest final height measured in that width range
+// (Dec 2026, 5 reviews, widget title on), so the box never ends up taller than the widget.
+// Re-measure if the widget's layout or title changes in the Elfsight dashboard.
+const WIDGET_SPACE = 'min-h-[900px] sm:min-h-[835px] lg:min-h-[904px]'
+
 // Google reviews lost from the Business Profile in a glitch; shown here alongside the live widget.
 const reviews = [
   {
@@ -159,16 +165,24 @@ const CustomerReviews = () => {
         <div ref={widgetSectionRef}>
           <h3 className="mb-6 font-display text-2xl text-charcoal md:text-3xl">More Reviews on Google</h3>
           {shouldLoadWidget ? (
-            <div className="relative min-h-[220px] rounded-2xl border border-charcoal/10 bg-white px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-              <div ref={widgetHostRef} className="elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551" data-elfsight-app-lazy></div>
-              {!isWidgetReady && (
-                <p className="absolute inset-0 flex items-center justify-center text-charcoal/75" role="status">
-                  Loading Google reviews…
-                </p>
-              )}
+            <div className={`relative ${WIDGET_SPACE} rounded-2xl border border-charcoal/10 bg-white px-4 py-4 sm:px-6 sm:py-6 lg:px-8`}>
+              {/* The reviews fade in over 300ms once the widget has rendered, while the loading
+                  note fades out a little faster over 150ms. */}
+              {/* The fade sits on a wrapper so the widget's own element is never re-rendered. */}
+              <div className={`transition-opacity duration-300 ease-out-strong ${isWidgetReady ? 'opacity-100' : 'opacity-0'}`}>
+                <div ref={widgetHostRef} className="elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551" data-elfsight-app-lazy></div>
+              </div>
+              <p
+                className={`pointer-events-none absolute inset-x-0 top-24 text-center text-charcoal/75 transition-[opacity,visibility] duration-150 ease-out-strong ${
+                  isWidgetReady ? 'invisible opacity-0' : 'visible opacity-100'
+                }`}
+                role="status"
+              >
+                Loading Google reviews…
+              </p>
             </div>
           ) : (
-            <div className="min-h-[220px] rounded-2xl border border-charcoal/10 bg-white" aria-hidden="true"></div>
+            <div className={`${WIDGET_SPACE} rounded-2xl border border-charcoal/10 bg-white`} aria-hidden="true"></div>
           )}
         </div>
       </div>

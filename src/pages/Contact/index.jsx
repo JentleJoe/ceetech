@@ -189,10 +189,24 @@ const Contact = () => {
 
   const copyButton = (id, text, what) => {
     const done = copied.id === id
+    // Both icons and both words stay rendered and cross-fade, the icons with a slight shrink and
+    // blur. The words share one grid cell, so the button keeps the width of "Copied" and the row
+    // doesn't jump when the label changes.
+    const swap = (shown) =>
+      `transition-[opacity,transform,filter] duration-150 ease-out-strong ${
+        shown ? 'scale-100 opacity-100 blur-0' : 'scale-75 opacity-0 blur-[2px]'
+      }`
+    const fade = (shown) => `[grid-area:1/1] transition-opacity duration-150 ease-out-strong ${shown ? 'opacity-100' : 'opacity-0'}`
     return (
       <button type="button" onClick={() => copy(id, text, what)} className={rowButton} aria-label={`Copy ${what.toLowerCase()}`}>
-        {done ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-        {done ? 'Copied' : 'Copy'}
+        <span className="relative h-4 w-4" aria-hidden="true">
+          <Copy className={`absolute inset-0 h-4 w-4 ${swap(!done)}`} />
+          <Check className={`absolute inset-0 h-4 w-4 ${swap(done)}`} />
+        </span>
+        <span className="grid justify-items-start" aria-hidden="true">
+          <span className={fade(!done)}>Copy</span>
+          <span className={fade(done)}>Copied</span>
+        </span>
       </button>
     )
   }
@@ -316,7 +330,7 @@ const Contact = () => {
                 {copied.message}
               </p>
               {copied.message && !copied.id && (
-                <p className="mt-4 text-charcoal" aria-hidden="true">
+                <p className="enter-fade mt-4 text-charcoal" aria-hidden="true">
                   {copied.message}
                 </p>
               )}
