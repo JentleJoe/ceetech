@@ -3,6 +3,7 @@ import Footer from '../../layout/Footer'
 import { Phone } from 'lucide-react'
 import SEO from '../../components/SEO'
 import OptimizedPicture from '../../components/OptimizedPicture'
+import Lightbox from '../../components/Lightbox'
 import FAQAccordion from '../../components/FAQAccordion'
 import { socialLinks } from '../../components/SocialLinks'
 
@@ -202,20 +203,20 @@ const gallery = [
   },
   {
     image: picture(workshopGroupAvif, workshopGroupWebp, workshopGroupJpgSrcSet, workshopGroupJpg),
-    alt: 'Ceetech Crafts Academy students and trainees gathered inside the furniture workshop in Benin City',
+    alt: 'Ceetech Crafts Academy students and trainees gathered with the company CEO inside the furniture workshop in Benin City',
     tile: 'col-span-2 row-span-2',
     sizes: '(max-width: 1024px) 100vw, 50vw',
   },
   {
     image: picture(fourTraineesAvif, fourTraineesWebp, fourTraineesJpgSrcSet, fourTraineesJpg),
-    alt: 'Four Ceetech Crafts Academy trainees in uniform outside the training workshop',
+    alt: 'The Ceetech Crafts CEO in a safety vest with three Academy trainees in uniform outside the training workshop',
     tile: 'row-span-2',
     sizes: '(max-width: 1024px) 50vw, 25vw',
     position: 'object-[50%_35%]',
   },
   {
     image: picture(uniformsAvif, uniformsWebp, uniformsJpgSrcSet, uniformsJpg),
-    alt: 'Ceetech Crafts Academy students in branded uniforms outside the workshop in Benin City',
+    alt: 'Ceetech Crafts Academy students in branded uniforms with the company CEO outside the workshop in Benin City',
     tile: 'col-span-2',
     sizes: '(max-width: 1024px) 100vw, 50vw',
     position: 'object-[50%_30%]',
@@ -236,12 +237,15 @@ const gallery = [
   },
   {
     image: picture(classPhotoAvif, classPhotoWebp, classPhotoJpgSrcSet, classPhotoJpg),
-    alt: 'Ceetech Crafts Academy class photo outside the furniture workshop in Benin City',
+    alt: 'Ceetech Crafts Academy class photo with the company CEO outside the furniture workshop in Benin City',
     tile: 'col-span-2',
     sizes: '(max-width: 1024px) 100vw, 50vw',
     position: 'object-[50%_30%]',
   },
 ]
+
+// The lightbox takes flat image sources.
+const galleryPhotos = gallery.map(({ image, ...rest }) => ({ ...image, ...rest }))
 
 const ENROLL_HREF =
   'https://wa.me/2348138461999?text=Hello%20Ceetech%20Crafts%2C%20I%27d%20like%20to%20enroll%20in%20your%20academy%20courses'
@@ -299,7 +303,7 @@ const Academy = () => {
       {/* Why learners choose us */}
       <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 className="mb-6 font-display text-3xl leading-tight text-charcoal md:text-5xl">
                 Why Learners Choose Our Furniture Academy in Benin
@@ -337,7 +341,7 @@ const Academy = () => {
             </p>
           </div>
 
-          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-2">
             {programs.map((program) => {
               const tone = program.dark
                 ? {
@@ -413,22 +417,14 @@ const Academy = () => {
           <div className="mx-auto mb-12 max-w-3xl text-center">
             <h2 className="mb-6 font-display text-3xl text-charcoal md:text-5xl">Inside the Academy</h2>
             <p className="text-lg text-charcoal/75">
-              Our students at work in the factory, and on the day they receive their certificates.
+              Our students at work in the factory, and on the day they receive their certificates. Tap a photo to see it in full.
             </p>
           </div>
-          <ul className="mx-auto grid max-w-6xl auto-rows-[10rem] grid-flow-row-dense grid-cols-2 gap-3 md:auto-rows-[14rem] md:gap-4 lg:grid-cols-4">
-            {gallery.map((photo) => (
-              <li key={photo.alt} className={`overflow-hidden rounded-xl bg-light-cream ${photo.tile}`}>
-                <OptimizedPicture
-                  alt={photo.alt}
-                  {...photo.image}
-                  sizes={photo.sizes}
-                  pictureClassName="block h-full"
-                  className={`h-full w-full object-cover ${photo.position ?? ''}`}
-                />
-              </li>
-            ))}
-          </ul>
+          <Lightbox
+            photos={galleryPhotos}
+            className="grid auto-rows-[10rem] grid-flow-row-dense grid-cols-2 gap-3 md:auto-rows-[14rem] md:gap-4 lg:grid-cols-4"
+            tileClassName="rounded-xl bg-light-cream"
+          />
         </div>
       </section>
 

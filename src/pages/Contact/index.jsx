@@ -212,7 +212,7 @@ const Contact = () => {
       {/* Hero: the main way to reach us, in the first view */}
       <section className="on-dark bg-jet-black pt-32 pb-16 md:pb-20">
         <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <h1 className="mb-6 font-display text-4xl leading-tight text-white md:text-6xl">
                 Get in <span className="text-ivory-gold">Touch</span>
@@ -240,7 +240,7 @@ const Contact = () => {
               webpSrcSet={roomWebp}
               fallbackSrcSet={roomJpgSrcSet}
               fallbackSrc={roomJpg}
-              sizes="(max-width: 1023px) 100vw, 420px"
+              sizes="(max-width: 1023px) 100vw, 540px"
               pictureClassName="block lg:col-span-5"
               className="aspect-[4/3] w-full rounded-2xl object-cover object-[50%_40%] lg:aspect-[4/5]"
               loading="eager"
@@ -253,7 +253,7 @@ const Contact = () => {
       {/* Contact details */}
       <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-4">
               <h2 className="mb-6 font-display text-3xl leading-tight text-charcoal md:text-5xl">Contact Details</h2>
               <p className="text-lg leading-relaxed text-charcoal/75">
@@ -344,7 +344,7 @@ const Contact = () => {
       {/* Locations and map */}
       <section id="locations" className="scroll-mt-20 bg-light-cream py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-4">
               <h2 className="mb-6 font-display text-3xl leading-tight text-charcoal md:text-5xl">Visit Us</h2>
               <p className="text-lg leading-relaxed text-charcoal/75">
@@ -377,7 +377,7 @@ const Contact = () => {
             </ul>
           </div>
 
-          <figure className="mx-auto mt-12 max-w-6xl md:mt-16">
+          <figure className="mt-12 md:mt-16">
             <div className="overflow-hidden rounded-2xl border border-charcoal/15 bg-white data-[focused=true]:outline data-[focused=true]:outline-[3px] data-[focused=true]:outline-offset-[3px] data-[focused=true]:outline-charcoal" data-focused={mapFocused}>
               <iframe
                 src="https://maps.google.com/maps?q=Evbuabogun+Road,+Benin+City&z=15&output=embed"

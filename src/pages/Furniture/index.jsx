@@ -362,7 +362,7 @@ const Furniture = () => {
             </p>
           </div>
 
-          <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {[
               {
                 href: '#commercial',
@@ -507,7 +507,7 @@ const Furniture = () => {
             </p>
           </div>
 
-          <ol className="mx-auto grid max-w-6xl gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
             {deliveryProcess.map((step, index) => (
               <li key={step.title} className="relative">
                 <span
@@ -540,7 +540,7 @@ const Furniture = () => {
             </p>
           </div>
 
-          <dl className="mx-auto grid max-w-6xl gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {whyChooseUs.map((feature) => (
               <div key={feature.title} className="border-t border-charcoal/20 pt-5">
                 <dt className="mb-2 font-display text-xl text-charcoal">{feature.title}</dt>
@@ -554,7 +554,7 @@ const Furniture = () => {
       {/* Showroom and manufacturing */}
       <section className="bg-soft-gold py-16 md:py-20">
         <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-12">
+          <div className="grid gap-6 lg:grid-cols-12">
             <div className="on-dark flex flex-col justify-between rounded-2xl bg-charcoal p-8 md:p-12 lg:col-span-5">
               <div>
                 <h2 className="mb-6 font-display text-3xl leading-tight text-ivory-gold md:text-5xl">

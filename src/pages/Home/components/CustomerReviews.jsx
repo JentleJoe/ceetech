@@ -1,7 +1,58 @@
-import { Star, Quote } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState } from 'react'
+import { Star } from 'lucide-react'
 
 const ELFSIGHT_SCRIPT_SRC = 'https://elfsightcdn.com/platform.js'
+
+// Google reviews lost from the Business Profile in a glitch; shown here alongside the live widget.
+const reviews = [
+  {
+    name: 'Nanen George',
+    role: 'Customer',
+    text: "They are very noble and so superb with their work, like your comfort is always their priority and the durability of their job is mind blowing. I promise you won't regret giving them a chance to handle your project.",
+  },
+  {
+    name: 'Friday Daniel',
+    role: 'Academy graduate',
+    text: 'Ceetech Crafts Academy goes beyond teaching skills. It shapes mindset and professionalism. The instructors were patient, experienced, and committed to excellence. I graduated with practical knowledge, discipline, and a clear understanding of industry standards.',
+  },
+  {
+    name: 'Ishicheli Ike',
+    role: 'Academy graduate',
+    text: 'The training at Ceetech Crafts Academy exceeded my expectations. I learned not just how to create, but how to think, plan, and deliver professional results. It was a solid foundation that prepared me for real-world projects.',
+  },
+]
+
+const initials = (name) =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+
+// All three were five-star Google reviews.
+const Stars = ({ className }) => (
+  <span className={`flex gap-1 ${className}`} role="img" aria-label="Rated 5 out of 5">
+    {Array.from({ length: 5 }, (_, i) => (
+      <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
+    ))}
+  </span>
+)
+
+const Reviewer = ({ review, dark }) => (
+  <figcaption className="mt-8 flex items-center gap-4">
+    <span
+      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-display text-lg ${
+        dark ? 'bg-ivory-gold text-jet-black' : 'bg-charcoal text-ivory-gold'
+      }`}
+      aria-hidden="true"
+    >
+      {initials(review.name)}
+    </span>
+    <span>
+      <span className={`block font-semibold ${dark ? 'text-white' : 'text-charcoal'}`}>{review.name}</span>
+      <span className={`block text-sm ${dark ? 'text-white/75' : 'text-charcoal/70'}`}>{review.role} · Google review</span>
+    </span>
+  </figcaption>
+)
 
 const CustomerReviews = () => {
   const widgetSectionRef = useRef(null)
@@ -9,7 +60,7 @@ const CustomerReviews = () => {
   const [shouldLoadWidget, setShouldLoadWidget] = useState(false)
   const [isWidgetReady, setIsWidgetReady] = useState(false)
 
-  // Defer widget activation until the user scrolls near this section.
+  // Defer the third-party widget until the visitor scrolls near this section.
   useEffect(() => {
     const section = widgetSectionRef.current
     if (!section) return
@@ -26,14 +77,11 @@ const CustomerReviews = () => {
           observer.disconnect()
         }
       },
-      { root: null, rootMargin: '2500px 0px', threshold: 0.01 }
+      { root: null, rootMargin: '1500px 0px', threshold: 0.01 }
     )
 
     observer.observe(section)
-
-    return () => {
-      observer.disconnect()
-    }
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -42,7 +90,6 @@ const CustomerReviews = () => {
     const existingScript =
       document.querySelector('script[data-elfsight-platform="true"]') ||
       document.querySelector(`script[src="${ELFSIGHT_SCRIPT_SRC}"]`)
-
     if (existingScript) return
 
     const script = document.createElement('script')
@@ -63,182 +110,66 @@ const CustomerReviews = () => {
     if (!host) return
 
     const markReadyIfMounted = () => {
-      if (host.childElementCount > 0) {
-        setIsWidgetReady(true)
-      }
+      if (host.childElementCount > 0) setIsWidgetReady(true)
     }
-
     markReadyIfMounted()
 
-    const observer = new MutationObserver(() => {
-      markReadyIfMounted()
-    })
-
+    const observer = new MutationObserver(markReadyIfMounted)
     observer.observe(host, { childList: true, subtree: true })
-
-    return () => {
-      observer.disconnect()
-    }
+    return () => observer.disconnect()
   }, [shouldLoadWidget])
 
-  const reviews = [
-    {
-      id: 1,
-      name: "Adebayo Okafor",
-      location: "Benin City, Edo",
-      rating: 5,
-      text: "Earlier this year Ceetech furnitures was recommended to me, and to be honest, I got exactly what I want. The services was top notch and I got amazing value for my money. Since after our first transaction I introduced my friends and so far no complaints from anyone. Patronize them and be rest assured you are getting the best."
-    },
-    {
-      id: 2,
-      name: "Joshua Oseghale",
-      location: "Lagos, Nigeria",
-      rating: 5,
-      text: "Ceetech Crafts is one of the few furniture brands that puts real intention into their craft. They’ve raised the standard and consistently deliver exceptional results. If you want furniture done so well that you won’t need anyone else, Ceetech Crafts is highly recommended."
-    },
-    {
-      id: 3,
-      name: "Ahmed Yusuf",
-      location: "Abuja, FCT",
-      rating: 5,
-      text: "From ordering to delivery, everything was seamless. The furniture exceeded my expectations and the customer service was exceptional throughout."
-    }
-  ]
-
-  const stats = [
-    { number: "200+", label: "Happy Customers" },
-    { number: "4.7/5", label: "Average Rating" },
-    { number: "98%", label: "Would Recommend" },
-    { number: "1-Year", label: "Warranty" }
-  ]
-
-  const renderStars = (rating) => {
-    return Array.from({ length: 5 }, (_, index) => (
-      <Star
-        key={index}
-        className={`w-4 h-4 ${
-          index < rating ? "fill-amber-400 text-amber-400" : "text-gray-300"
-        }`}
-      />
-    ))
-  }
+  const [featured, ...others] = reviews
 
   return (
-    <section id="reviews" className="py-20 relative bg-gradient-to-br from-soft-gold via-ivory-gold/30 to-soft-gold/80">
-      {/* Subtle pattern overlay for texture */}
-      <div className="absolute inset-0 opacity-10" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D4AF37' fill-opacity='0.15'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10 10-4.5 10-10 10-10-4.5-10-10 4.5-10 10-10 10 4.5 10 10z'/%3E%3C/g%3E%3C/svg%3E")`
-      }}></div>
-      <div className="container mx-auto px-4 relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16 animate-fade-in-up">
-          <h2 className="text-4xl md:text-5xl font-display text-charcoal mb-6 leading-tight">
-            What Our <span className="italic text-charcoal/80">Customers</span> Say
-          </h2>
-          <p className="text-lg text-charcoal/70 max-w-2xl mx-auto leading-relaxed">
-            Discover why thousands of families trust Ceetech Crafts to bring warmth and beauty to their homes
-          </p>
+    <section id="reviews" className="bg-light-cream py-16 md:py-24">
+      <div className="container mx-auto px-4">
+        <div className="mb-12">
+          <h2 className="mb-4 font-display text-3xl leading-tight text-charcoal md:text-5xl">What Our Customers Say</h2>
+          <p className="max-w-2xl text-lg text-charcoal/75">From the people we have built for and the students we have trained.</p>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-          {stats.map((stat, index) => (
-            <div key={index} className="text-center">
-              <div className="text-3xl md:text-4xl font-display text-charcoal font-semibold mb-2">
-                {stat.number}
-              </div>
-              <div className="text-charcoal/70 font-medium">
-                {stat.label}
-              </div>
+        <div className="mb-16 grid gap-6 lg:grid-cols-12">
+          <figure className="on-dark flex flex-col justify-between rounded-2xl bg-charcoal p-8 shadow-[0_12px_32px_-12px_rgba(7,7,7,0.45)] md:p-12 lg:col-span-7 lg:row-span-2">
+            <div>
+              <span className="block font-display text-7xl leading-none text-ivory-gold" aria-hidden="true">&ldquo;</span>
+              <Stars className="mt-2 text-ivory-gold" />
+              <blockquote className="mt-6 font-display text-2xl leading-snug text-white md:text-3xl md:leading-snug lg:text-[2.375rem] lg:leading-[1.25]">
+                <p>{featured.text}</p>
+              </blockquote>
             </div>
-          ))}
-        </div>
-
-        {/* Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {reviews.map((review, index) => (
-            <div
-              key={review.id}
-              className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 animate-fade-in-up"
-              style={{ animationDelay: `${0.4 + index * 0.1}s` }}
+            <Reviewer review={featured} dark />
+          </figure>
+          {others.map((review) => (
+            <figure
+              key={review.name}
+              className="flex flex-col justify-between rounded-2xl border border-charcoal/10 bg-white p-8 shadow-[0_8px_24px_-12px_rgba(7,7,7,0.18)] lg:col-span-5"
             >
-              {/* Quote Icon */}
-              <div className="mb-6">
-                <Quote className="w-8 h-8 text-charcoal opacity-60" />
-              </div>
-
-              {/* Review Text */}
-              <p className="text-charcoal/70 leading-relaxed mb-6 italic">
-                "{review.text}"
-              </p>
-
-              {/* Rating */}
-              <div className="flex items-center mb-4">
-                {renderStars(review.rating)}
-              </div>
-
-              {/* Customer Info */}
               <div>
-                <h3 className="font-semibold text-charcoal">
-                  {review.name}
-                </h3>
-                <p className="text-sm text-charcoal/80">
-                  {review.location}
-                </p>
+                <Stars className="text-rich-gold" />
+                <blockquote className="mt-5 text-lg leading-relaxed text-charcoal/85">
+                  <p>&ldquo;{review.text}&rdquo;</p>
+                </blockquote>
               </div>
-            </div>
+              <Reviewer review={review} />
+            </figure>
           ))}
         </div>
 
-        {/* Elfsight Google Reviews Widget */}
-        <div className="mb-16" ref={widgetSectionRef}>
-          <div className="text-center mb-8">
-            <h3 className="text-2xl md:text-3xl font-display text-charcoal mb-2">
-              Verified Google Reviews
-            </h3>
-            <p className="text-charcoal/70">See what our customers are saying on Google</p>
-          </div>
+        <div ref={widgetSectionRef}>
+          <h3 className="mb-6 font-display text-2xl text-charcoal md:text-3xl">More Reviews on Google</h3>
           {shouldLoadWidget ? (
-            <div className="relative min-h-[220px] rounded-xl border border-charcoal/10 bg-white/40 py-4 sm:py-6">
-              <div
-                ref={widgetHostRef}
-                className="elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551"
-                data-elfsight-app-lazy
-              ></div>
+            <div className="relative min-h-[220px] rounded-2xl border border-charcoal/10 bg-white px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+              <div ref={widgetHostRef} className="elfsight-app-96fad6cf-47ff-4f0b-acb0-f25bee36f551" data-elfsight-app-lazy></div>
               {!isWidgetReady && (
-                <div
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-charcoal"
-                  aria-live="polite"
-                >
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-charcoal/20 border-t-charcoal"></div>
-                  <p className="text-sm font-medium tracking-wide">Loading Google reviews...</p>
-                </div>
+                <p className="absolute inset-0 flex items-center justify-center text-charcoal/75" role="status">
+                  Loading Google reviews…
+                </p>
               )}
             </div>
           ) : (
-            <div
-              className="min-h-[220px] rounded-xl border border-charcoal/10 bg-white/50 animate-pulse"
-              aria-hidden="true"
-            ></div>
+            <div className="min-h-[220px] rounded-2xl border border-charcoal/10 bg-white" aria-hidden="true"></div>
           )}
-        </div>
-
-        {/* Call to Action */}
-        <div className="text-center animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-          <div className="bg-charcoal/95 backdrop-blur-sm rounded-2xl p-8 shadow-xl max-w-2xl mx-auto border border-ivory-gold/20">
-            <h3 className="text-2xl font-display text-ivory-gold mb-4">
-              Join Our Community of Satisfied Customers
-            </h3>
-            <p className="text-white/80 mb-6 leading-relaxed">
-              Experience the Ceetech Crafts difference with furniture that tells your story
-            </p>
-            <a 
-              href="/contact" 
-              className="inline-block bg-ivory-gold text-charcoal px-8 py-3 rounded-lg font-medium tracking-wide transition-all duration-300 transform hover:scale-105"
-            >
-              Get Started Today
-            </a>
-          </div>
         </div>
       </div>
     </section>

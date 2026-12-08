@@ -136,7 +136,7 @@ const About = () => {
       {/* Our story */}
       <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 className="mb-6 font-display text-3xl leading-tight text-charcoal md:text-5xl">Our Story</h2>
               <div className="space-y-5 text-lg leading-relaxed text-charcoal/80">
@@ -168,7 +168,7 @@ const About = () => {
       {/* Mission and facts */}
       <section className="on-dark bg-charcoal py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
               <h2 className="mb-6 font-display text-3xl text-ivory-gold md:text-5xl">Our Mission</h2>
               <p className="text-xl leading-relaxed text-white/85 md:text-2xl md:leading-relaxed">
@@ -190,7 +190,7 @@ const About = () => {
       {/* What we do */}
       <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-4">
               <h2 className="mb-6 font-display text-3xl leading-tight text-charcoal md:text-5xl">What We Do</h2>
               <p className="text-lg leading-relaxed text-charcoal/75">
@@ -225,7 +225,7 @@ const About = () => {
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="font-display text-3xl text-charcoal md:text-4xl">Why Choose Ceetech Crafts?</h2>
           </div>
-          <dl className="mx-auto grid max-w-6xl gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
+          <dl className="grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {whyChooseUs.map((feature) => (
               <div key={feature.title} className="border-t border-charcoal/20 pt-5">
                 <dt className="mb-2 font-display text-xl text-charcoal">{feature.title}</dt>

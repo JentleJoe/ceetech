@@ -1,14 +1,47 @@
-import SocialLinks from './SocialLinks'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { socialLinks } from './SocialLinks'
 
-// Desktop-only rail of social links pinned to the right edge.
-const FloatingSocialBar = () => (
-  <aside aria-label="Social media" className="on-dark fixed right-6 top-1/2 z-50 hidden -translate-y-1/2 lg:block">
-    <SocialLinks
-      className="flex flex-col gap-1.5 rounded-xl border border-white/10 bg-jet-black/85 p-1.5 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.5)] backdrop-blur-sm"
-      linkClassName="flex h-10 w-10 items-center justify-center rounded-lg text-white transition-colors duration-200 hover:bg-ivory-gold hover:text-jet-black"
-      iconClassName="h-[18px] w-[18px]"
-    />
-  </aside>
-)
+// A floating WhatsApp button, so visitors can message the business from anywhere on a page.
+// It appears only once the hero has scrolled fully out of view, because every hero already
+// carries its own WhatsApp button.
+// The focus ring is black inside gold, so it reads on both light and dark sections.
+const whatsapp = socialLinks.find((s) => s.name === 'WhatsApp')
+
+const FloatingSocialBar = () => {
+  const [heroGone, setHeroGone] = useState(false)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const onScroll = () => {
+      // The hero is each page's first section. Until the page has rendered one, stay hidden.
+      const hero = document.querySelector('section')
+      setHeroGone(hero ? hero.getBoundingClientRect().bottom <= 0 : false)
+    }
+    // Re-check after the new page has rendered.
+    const frame = requestAnimationFrame(onScroll)
+    // Capture so a scrolling <body> is heard as well as the window.
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll, { capture: true })
+    }
+  }, [pathname])
+
+  if (!heroGone) return null
+
+  return (
+    <a
+      href={whatsapp.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={whatsapp.label}
+      title={whatsapp.label}
+      className="fixed bottom-4 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-ivory-gold text-jet-black shadow-[0_10px_28px_-8px_rgb(7_7_7/0.45)] transition-colors duration-200 hover:bg-warm-gold focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_hsl(var(--jet-black)),0_0_0_6px_hsl(var(--ivory-gold))] lg:bottom-6 lg:right-6"
+    >
+      <whatsapp.Icon className="h-7 w-7" />
+    </a>
+  )
+}
 
 export default FloatingSocialBar

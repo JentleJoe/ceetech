@@ -290,7 +290,7 @@ const Interiors = () => {
       {/* Services index */}
       <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
               <h2 className="mb-6 font-display text-3xl leading-tight text-charcoal md:text-5xl">Our Interior Services</h2>
               <p className="text-lg leading-relaxed text-charcoal/75">
@@ -328,7 +328,7 @@ const Interiors = () => {
           className={`scroll-mt-20 py-16 md:py-24 ${index % 2 === 0 ? 'bg-light-cream' : 'bg-white'}`}
         >
           <div className="container mx-auto px-4">
-            <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
               <div className={`overflow-hidden rounded-2xl lg:sticky lg:top-28 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
                 <OptimizedPicture
                   alt={category.alt}
@@ -390,7 +390,7 @@ const Interiors = () => {
             </p>
           </div>
 
-          <ol className="mx-auto grid max-w-6xl gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {workProcess.map((step, index) => (
               <li key={step.title} className="relative flex gap-5 sm:block">
                 <span
@@ -425,7 +425,7 @@ const Interiors = () => {
             </p>
           </div>
 
-          <dl className="mx-auto grid max-w-6xl gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+          <dl className="grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             {whyChooseUs.map((feature) => (
               <div key={feature.title} className="border-t border-charcoal/20 pt-5">
                 <dt className="mb-2 font-display text-xl text-charcoal">{feature.title}</dt>
