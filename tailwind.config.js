@@ -20,6 +20,13 @@ export default {
 			}
 		},
 		extend: {
+			// Named so the classes are unambiguous: tailwindcss-animate also reads arbitrary duration-[…]/ease-[…].
+			transitionTimingFunction: {
+				'out-strong': 'cubic-bezier(0.23, 1, 0.32, 1)'
+			},
+			transitionDuration: {
+				250: '250ms'
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',

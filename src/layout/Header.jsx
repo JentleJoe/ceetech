@@ -97,7 +97,7 @@ const Header = () => {
     <header
       ref={headerRef}
       onFocus={() => setHidden(false)}
-      className={`on-dark fixed inset-x-0 top-0 z-[100] transition-transform ease-[cubic-bezier(0.23,1,0.32,1)] ${
+      className={`on-dark fixed inset-x-0 top-0 z-[100] transition-transform ease-out-strong ${
         isHidden ? '-translate-y-full duration-200' : 'translate-y-0 duration-300'
       }`}
     >
@@ -199,8 +199,8 @@ const Header = () => {
             Opens over 300ms, closes a little faster over 250ms. While closed it is `invisible`,
             which takes its links out of the tab order once the closing animation has finished. */}
         <div
-          className={`lg:hidden grid transition-[grid-template-rows,opacity,visibility] ease-[cubic-bezier(0.23,1,0.32,1)] ${
-            isMenuOpen ? 'visible grid-rows-[1fr] opacity-100 duration-300' : 'invisible grid-rows-[0fr] opacity-0 duration-[250ms]'
+          className={`lg:hidden grid transition-[grid-template-rows,opacity,visibility] ease-out-strong ${
+            isMenuOpen ? 'visible grid-rows-[1fr] opacity-100 duration-300' : 'invisible grid-rows-[0fr] opacity-0 duration-250'
           }`}
         >
           <div className="min-h-0 overflow-hidden">
