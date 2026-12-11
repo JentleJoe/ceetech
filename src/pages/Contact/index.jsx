@@ -41,8 +41,8 @@ const locations = [
   },
   {
     name: 'PLB Plaza showroom',
-    address: 'No 202, PLB Plaza, Sapele Road, Benin City',
-    href: 'https://maps.google.com/?q=No+202+PLB+Plaza+Sapele+Road+Benin+City',
+    address: 'Shop 9, PLB Plaza, Sapele Road, Benin City',
+    href: 'https://maps.google.com/?q=Shop+9+PLB+Plaza+Sapele+Road+Benin+City',
   },
 ]
 
@@ -55,7 +55,7 @@ const faqs = [
   {
     question: 'Where are your factory and showrooms?',
     answer:
-      'Our main office, factory and first showroom are together at Evbuabogun, off Sapele Road: the factory at 2nd Entrance, Evbuabogun Sawmill, and the showroom at No 2 Evbuabogun Road. Our other showrooms are at 40 Country Home Road, Oka, and No 202, PLB Plaza, Sapele Road, all in Benin City.',
+      'Our main office, factory and first showroom are together at Evbuabogun, off Sapele Road: the factory at 2nd Entrance, Evbuabogun Sawmill, and the showroom at No 2 Evbuabogun Road. Our other showrooms are at 40 Country Home Road, Oka, and Shop 9, PLB Plaza, Sapele Road, all in Benin City.',
   },
   {
     question: 'Do you upgrade existing furniture?',
